@@ -26,12 +26,11 @@
       </button>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-layout">
+    <!-- MAIN HOMEPAGE -->
+    <main id="homePage" class="main-layout">
 
-      <!-- LEFT COLUMN: MOTIVATIONAL QUOTES -->
+      <!-- LEFT COLUMN -->
       <div class="left-column">
-
         <section class="inspiration">
           <div class="inspiration-content">
 
@@ -70,12 +69,12 @@
 
           </div>
         </section>
-
       </div>
 
-      <!-- RIGHT COLUMN: STUDENT LOGIN -->
+      <!-- RIGHT COLUMN -->
       <div class="right-column">
 
+        <!-- STUDENT LOGIN -->
         <section class="panel student-panel">
 
           <div class="panel-heading">
@@ -126,7 +125,7 @@
 
         </section>
 
-        <!-- STUDENT LEADERBOARD: BELOW LOGIN -->
+        <!-- LEADERBOARD -->
         <section class="leaderboard">
 
           <div class="leaderboard-heading">
@@ -151,8 +150,115 @@
         </section>
 
       </div>
-
     </main>
+
+    <!-- HOST DASHBOARD -->
+    <section id="hostDashboard" class="host-dashboard" hidden>
+
+      <div class="dashboard-heading">
+        <span class="small-label">VIP ADMINISTRATION</span>
+        <h2>Host Dashboard</h2>
+        <p>Manage tests, questions and student performance.</p>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <!-- CREATE TEST -->
+        <div class="dashboard-card">
+          <h3>Create New Test</h3>
+          <p>Create an assessment for your students.</p>
+
+          <form id="createTestForm">
+
+            <label for="testTitle">Test Name</label>
+            <input
+              type="text"
+              id="testTitle"
+              placeholder="Enter test name"
+              required
+            >
+
+            <label for="testPasscode">Test Passcode</label>
+            <input
+              type="text"
+              id="testPasscode"
+              placeholder="Set student passcode"
+              required
+            >
+
+            <label for="testDuration">Duration (minutes)</label>
+            <input
+              type="number"
+              id="testDuration"
+              min="1"
+              placeholder="e.g. 30"
+              required
+            >
+
+            <button type="submit" class="primary">
+              Create Test
+            </button>
+
+            <p id="createTestMessage" class="message"></p>
+
+          </form>
+        </div>
+
+        <!-- BULK QUESTION UPLOAD -->
+        <div class="dashboard-card">
+          <h3>Bulk Question Upload</h3>
+          <p>Upload your questions using a CSV file.</p>
+
+          <label for="questionFile">Choose CSV File</label>
+
+          <input
+            type="file"
+            id="questionFile"
+            accept=".csv,text/csv"
+          >
+
+          <button
+            type="button"
+            id="uploadQuestions"
+            class="primary"
+          >
+            Upload Questions
+          </button>
+
+          <p id="uploadMessage" class="message"></p>
+        </div>
+
+        <!-- TEST MANAGEMENT -->
+        <div class="dashboard-card">
+          <h3>Manage Tests</h3>
+          <p>View and manage the tests you have created.</p>
+
+          <div id="testList">
+            <p>No tests available yet.</p>
+          </div>
+        </div>
+
+        <!-- STUDENT RESULTS -->
+        <div class="dashboard-card">
+          <h3>Student Results</h3>
+          <p>Monitor student scores and performance.</p>
+
+          <div id="studentResults">
+            <p>Student results will appear here.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        id="hostLogout"
+        class="host-access"
+      >
+        Logout
+      </button>
+
+    </section>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -183,6 +289,7 @@
       <form id="hostLoginForm">
 
         <label for="hostEmail">Host Email</label>
+
         <input
           type="email"
           id="hostEmail"
@@ -191,6 +298,7 @@
         >
 
         <label for="hostPassword">Password</label>
+
         <input
           type="password"
           id="hostPassword"
