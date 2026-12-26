@@ -1,253 +1,146 @@
+/* LEFT COLUMN: STUDENT LOGIN + LEADERBOARD */
 
-* {
-    box-sizing: border-box;
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Inter, Segoe UI, Arial, sans-serif;
-    background: linear-gradient(135deg, #101b3b, #263b70 55%, #6d4ca0);
-    color: #17213a;
-    padding: 20px;
-}
-
-.page {
-    width: min(1400px, 100%);
-    margin: auto;
-}
+/* TOP RIGHT HOST LOGIN */
 
 header {
+    position: relative;
+}
+
+.host-access {
+    margin-left: auto;
+    padding: 12px 22px;
+    border: 1px solid #e9c875;
+    border-radius: 12px;
+    background: #e9c875;
+    color: #17213a;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.host-access:hover {
+    background: #f4d58b;
+}
+
+/* LEADERBOARD */
+
+.leaderboard {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 15px 40px #0003;
+}
+
+.leaderboard-heading {
     display: flex;
     align-items: center;
-    gap: 16px;
-    color: white;
+    gap: 12px;
     margin-bottom: 20px;
 }
 
-.logo {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
-    background: #fff;
-    color: #283d79;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    font-weight: 900;
-    box-shadow: 0 12px 35px #0003;
-}
-
-h1 {
-    margin: 0;
-    font-size: clamp(24px, 4vw, 36px);
-}
-
-header p {
-    margin: 5px 0 0;
-    color: #dce5ff;
-}
-
-/* SIDE BY SIDE LAYOUT */
-
-.main-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    align-items: stretch;
-}
-
-/* LOGIN PANEL */
-
-.panel {
-    background: #fff;
-    border-radius: 24px;
-    padding: clamp(22px, 3vw, 38px);
-    box-shadow: 0 25px 70px #0004;
-    width: 100%;
-}
-
-.panel h2 {
-    margin: 0 0 8px;
-    font-size: 27px;
-}
-
-.panel > p {
-    color: #68738c;
-}
-
-.tabs {
-    display: flex;
-    gap: 8px;
-    margin: 25px 0;
-}
-
-.tabs button {
-    flex: 1;
-    border: 1px solid #dbe1ef;
-    background: #f5f7fc;
-    border-radius: 12px;
-    padding: 12px;
-    font-weight: 700;
-    color: #34415f;
-    cursor: pointer;
-}
-
-.tabs button.active {
-    background: #e9edff;
-    border-color: #6578d8;
-    color: #293d9b;
-}
-
-label {
-    display: block;
-    margin: 16px 0 7px;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d6ddec;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #596ed0;
-    box-shadow: 0 0 0 3px #596ed022;
-}
-
-.primary {
-    width: 100%;
-    margin-top: 22px;
-    padding: 15px;
-    border: 0;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #354db4, #7653c7);
-    color: white;
-    font-weight: 800;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-#message {
-    min-height: 22px;
-    font-weight: 600;
-}
-
-.small {
-    font-size: 12px;
-    line-height: 1.5;
-    color: #7a8498;
-}
-
-/* VIP INSPIRATIONAL SECTION */
-
-.inspiration {
-    margin: 0;
-    padding: 30px 22px;
-    width: 100%;
-    max-width: none;
-    text-align: center;
-    background: linear-gradient(135deg, #101c38, #24365b);
-    border-radius: 22px;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.inspiration-heading {
-    margin-bottom: 15px;
-}
-
-.gold-label {
-    color: #e9c875;
-    font-size: 12px;
-    letter-spacing: 3px;
-    font-weight: bold;
-}
-
-.inspiration-heading h2 {
+.leaderboard-heading > span {
     font-size: 32px;
-    margin: 12px 0;
-    color: #f4d58b;
 }
 
-.inspiration-heading p {
-    color: #d8e0ef;
-    font-size: 15px;
+.leaderboard-heading h2 {
+    margin: 0;
+    color: #203e76;
+    font-size: 22px;
 }
 
-/* THREE MOTIVATIONAL CARDS */
-
-.quote-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin: 15px 0;
-}
-
-.quote-card {
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(233,200,117,0.4);
-    padding: 15px 12px;
-    border-radius: 16px;
-    transition: transform 0.3s ease;
-}
-
-.quote-card:hover {
-    transform: translateY(-4px);
-}
-
-.quote-icon {
-    color: #f4d58b;
-    font-size: 24px;
-}
-
-.quote-card h3 {
-    color: #f4d58b;
-    margin: 8px 0;
-}
-
-.quote-card p {
-    color: #ffffff;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.quote-card small {
-    display: block;
-    color: #cbd5e5;
-    line-height: 1.5;
-    margin-top: 8px;
-}
-
-.vip-message {
-    margin-top: 15px;
-    padding: 18px 10px;
-    border-top: 1px solid rgba(233,200,117,0.5);
-}
-
-.vip-message h2 {
-    color: #f4d58b;
-    letter-spacing: 3px;
-}
-
-.vip-message p {
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.vip-message span {
-    color: #e9c875;
+.leaderboard-heading p {
+    margin: 5px 0 0;
+    color: #68738c;
     font-size: 13px;
 }
 
-footer {
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 65px 1fr 70px;
+    gap: 10px;
+    padding: 13px 10px;
+    border-bottom: 1px solid #e8ebf2;
+    font-size: 14px;
+}
+
+.leaderboard-header {
+    background: #eef1fa;
+    color: #203e76;
+    font-weight: 800;
+    border-radius: 8px;
+}
+
+.leaderboard-empty {
     text-align: center;
-    color: #dce5ff;
-    font-size:
+    color: #7a8498;
+    font-size: 13px;
+    padding: 15px 5px;
+}
+
+/* HOST LOGIN DIALOG */
+
+.host-dialog {
+    width: min(420px, calc(100% - 30px));
+    border: none;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 70px #0005;
+}
+
+.host-dialog::backdrop {
+    background: rgba(10, 20, 45, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.host-dialog h2 {
+    color: #203e76;
+    margin-top: 5px;
+}
+
+.host-dialog > p {
+    color: #68738c;
+}
+
+.close-dialog {
+    float: right;
+    border: none;
+    background: #eef1fa;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.host-dialog #hostMessage {
+    min-height: 22px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 800px) {
+
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .host-access {
+        margin-left: auto;
+    }
+
+    .inspiration {
+        padding: 25px 15px;
+    }
+
+}
