@@ -1,4 +1,95 @@
-/* LEFT COLUMN: STUDENT LOGIN + LEADERBOARD */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* GENERAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #101b3b, #263b70 55%, #6d4ca0);
+    color: #17213a;
+    padding: 20px;
+}
+
+.page {
+    width: min(1400px, 100%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: #fff;
+    color: #283d79;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    box-shadow: 0 12px 35px #0003;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #dce5ff;
+}
+
+/* HOST LOGIN - TOP RIGHT */
+
+.host-access {
+    margin-left: auto;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #f4d58b, #d9ad53);
+    color: #14264b;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #0003;
+    transition: transform 0.3s ease;
+}
+
+.host-access:hover {
+    transform: translateY(-2px);
+}
+
+/* MAIN SIDE BY SIDE LAYOUT */
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* LEFT COLUMN */
 
 .left-column {
     display: flex;
@@ -7,34 +98,90 @@
     min-width: 0;
 }
 
-/* TOP RIGHT HOST LOGIN */
+/* STUDENT LOGIN PANEL */
 
-header {
-    position: relative;
+.panel {
+    background: #fff;
+    border-radius: 24px;
+    padding: clamp(22px, 3vw, 38px);
+    box-shadow: 0 25px 70px #0004;
+    width: 100%;
 }
 
-.host-access {
-    margin-left: auto;
-    padding: 12px 22px;
-    border: 1px solid #e9c875;
+.panel h2 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+.panel > p {
+    color: #68738c;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6ddec;
     border-radius: 12px;
-    background: #e9c875;
-    color: #17213a;
+    font-size: 16px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+}
+
+input:focus {
+    border-color: #596ed0;
+    box-shadow: 0 0 0 3px #596ed022;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #354db4, #7653c7);
+    color: white;
     font-weight: 800;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
     cursor: pointer;
 }
 
-.host-access:hover {
-    background: #f4d58b;
+.primary:hover {
+    opacity: 0.92;
 }
 
-/* LEADERBOARD */
+.primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    min-height: 22px;
+    font-weight: 600;
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #7a8498;
+}
+
+/* STUDENT LEADERBOARD */
 
 .leaderboard {
     background: #ffffff;
+    color: #17213a;
+    border: 1px solid #e7c77b;
     border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 15px 40px #0003;
+    padding: 25px;
+    box-shadow: 0 12px 35px #0002;
 }
 
 .leaderboard-heading {
@@ -50,8 +197,8 @@ header {
 
 .leaderboard-heading h2 {
     margin: 0;
-    color: #203e76;
-    font-size: 22px;
+    color: #14264b;
+    font-size: 24px;
 }
 
 .leaderboard-heading p {
@@ -60,30 +207,142 @@ header {
     font-size: 13px;
 }
 
+.leaderboard-table {
+    width: 100%;
+}
+
 .leaderboard-row {
     display: grid;
     grid-template-columns: 65px 1fr 70px;
     gap: 10px;
     padding: 13px 10px;
     border-bottom: 1px solid #e8ebf2;
+    color: #26354a;
     font-size: 14px;
 }
 
 .leaderboard-header {
-    background: #eef1fa;
+    background: #eef2fa;
     color: #203e76;
+    border-radius: 10px;
     font-weight: 800;
-    border-radius: 8px;
 }
 
 .leaderboard-empty {
     text-align: center;
-    color: #7a8498;
+    color: #68738c;
+    background: #f8f9fc;
+    border-radius: 10px;
     font-size: 13px;
-    padding: 15px 5px;
+    padding: 18px;
 }
 
-/* HOST LOGIN DIALOG */
+/* VIP INSPIRATIONAL SECTION */
+
+.inspiration {
+    margin: 0;
+    padding: 30px 22px;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    background: linear-gradient(135deg, #101c38, #24365b);
+    border-radius: 22px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.inspiration-heading {
+    margin-bottom: 15px;
+}
+
+.gold-label {
+    color: #e9c875;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.inspiration-heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #f4d58b;
+}
+
+.inspiration-heading p {
+    color: #d8e0ef;
+    font-size: 15px;
+}
+
+/* MOTIVATIONAL CARDS */
+
+.quote-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.quote-card {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(233,200,117,0.4);
+    padding: 15px 12px;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+
+.quote-card:hover {
+    transform: translateY(-4px);
+}
+
+.quote-icon {
+    color: #f4d58b;
+    font-size: 24px;
+}
+
+.quote-card h3 {
+    color: #f4d58b;
+    margin: 8px 0;
+}
+
+.quote-card p {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.quote-card small {
+    display: block;
+    color: #cbd5e5;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* VIP PROMISE */
+
+.vip-message {
+    margin-top: 15px;
+    padding: 18px 10px;
+    border-top: 1px solid rgba(233,200,117,0.5);
+}
+
+.vip-message h2 {
+    color: #f4d58b;
+    letter-spacing: 3px;
+}
+
+.vip-message p {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.vip-message span {
+    color: #e9c875;
+    font-size: 13px;
+}
+
+/* HOST LOGIN POPUP */
 
 .host-dialog {
     width: min(420px, calc(100% - 30px));
@@ -123,7 +382,16 @@ header {
     font-weight: 600;
 }
 
-/* MOBILE VIEW */
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #dce5ff;
+    font-size: 13px;
+    padding: 25px 10px;
+}
+
+/* TABLET AND MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 800px) {
 
@@ -142,82 +410,14 @@ header {
     .inspiration {
         padding: 25px 15px;
     }
-
-}
-/* ATTRACTIVE VIP FONTS */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
-
-body {
-    font-family: 'DM Sans', sans-serif;
 }
 
-h1, h2, h3 {
-    font-family: 'Playfair Display', serif;
-}
-
-/* HOST LOGIN - TOP RIGHT */
-header {
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-
-.host-access {
-    margin-left: auto;
-    background: linear-gradient(135deg, #f4d58b, #d9ad53);
-    color: #14264b;
-    border: none;
-    border-radius: 30px;
-    padding: 13px 25px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    box-shadow: 0 5px 15px #0003;
-}
-
-.host-access:hover {
-    transform: translateY(-2px);
-}
-
-/* LEADERBOARD - LIGHT PROFESSIONAL DESIGN */
-.leaderboard {
-    background: #ffffff !important;
-    color: #17213a !important;
-    border: 1px solid #e7c77b;
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 12px 35px #0002;
-}
-
-.leaderboard-heading h2 {
-    color: #14264b !important;
-    font-size: 24px;
-}
-
-.leaderboard-heading p {
-    color: #68738c !important;
-}
-
-.leaderboard-header {
-    background: #eef2fa !important;
-    color: #203e76 !important;
-    border-radius: 10px;
-    font-weight: 800;
-}
-
-.leaderboard-row {
-    color: #26354a;
-}
-
-.leaderboard-empty {
-    color: #68738c !important;
-    background: #f8f9fc;
-    border-radius: 10px;
-    padding: 18px;
-}
-
-/* MOBILE */
 @media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
     .host-access {
         padding: 10px 16px;
         font-size: 13px;
@@ -225,5 +425,10 @@ header {
 
     .leaderboard {
         padding: 16px;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 45px 1fr 55px;
+        font-size: 12px;
     }
 }
