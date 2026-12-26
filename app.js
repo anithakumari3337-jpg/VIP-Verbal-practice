@@ -18,12 +18,20 @@ import {
 
 import { firebaseConfig } from "./firebase-config.js";
 
+// =====================================
 // FIREBASE INITIALIZATION
+// =====================================
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+console.log("VIP Firebase Project:", app.options.projectId);
+
+// =====================================
 // PAGE ELEMENTS
+// =====================================
+
 const homePage = document.querySelector("#homePage");
 const hostDashboard = document.querySelector("#hostDashboard");
 
@@ -44,7 +52,10 @@ const hostPassword = document.querySelector("#hostPassword");
 const hostMessage = document.querySelector("#hostMessage");
 const hostLogout = document.querySelector("#hostLogout");
 
+// =====================================
 // MOTIVATIONAL QUOTES
+// =====================================
+
 const motivationalQuotes = [
   "Success is the sum of small efforts repeated daily.",
   "Every mistake is a lesson. Every lesson is progress.",
@@ -97,24 +108,28 @@ function changeMotivationalQuotes() {
   });
 }
 
-// OPEN HOST LOGIN
+// =====================================
+// OPEN AND CLOSE HOST LOGIN
+// =====================================
+
 openHostLogin.addEventListener("click", () => {
   hostDialog.showModal();
 });
 
-// CLOSE HOST LOGIN
 closeHostLogin.addEventListener("click", () => {
   hostDialog.close();
 });
 
-// CLOSE POPUP WHEN CLICKING OUTSIDE
 hostDialog.addEventListener("click", (event) => {
   if (event.target === hostDialog) {
     hostDialog.close();
   }
 });
 
+// =====================================
 // STUDENT LOGIN
+// =====================================
+
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -157,6 +172,8 @@ loginForm.addEventListener("submit", async (event) => {
     // Student test functionality will be connected next.
 
   } catch (error) {
+    console.error("Student login error:", error);
+
     message.textContent =
       error.message || "Unable to sign in.";
 
@@ -165,7 +182,10 @@ loginForm.addEventListener("submit", async (event) => {
   }
 });
 
+// =====================================
 // HOST LOGIN
+// =====================================
+
 hostLoginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -175,16 +195,28 @@ hostLoginForm.addEventListener("submit", async (event) => {
   hostMessage.textContent = "Verifying host access...";
 
   try {
+    const email = hostEmail.value.trim();
+
+    // TEMPORARY DIAGNOSTIC INFORMATION
+    console.log("HOST EMAIL:", email);
+    console.log("FIREBASE PROJECT:", app.options.projectId);
+    console.log("AUTH DOMAIN:", app.options.authDomain);
+
+    // FIREBASE AUTHENTICATION
     const credential = await signInWithEmailAndPassword(
       auth,
-      hostEmail.value.trim(),
+      email,
       hostPassword.value
     );
 
+    console.log("HOST AUTHENTICATION SUCCESSFUL");
+
+    // REFRESH TOKEN AND CHECK HOST PERMISSION
     const token =
       await credential.user.getIdTokenResult(true);
 
-    // VERIFY HOST AUTHORIZATION
+    console.log("HOST CLAIM:", token.claims.host);
+
     if (token.claims.host !== true) {
       await signOut(auth);
 
@@ -209,6 +241,8 @@ hostLoginForm.addEventListener("submit", async (event) => {
     hostLoginForm.reset();
 
   } catch (error) {
+    console.error("Host login error:", error);
+
     hostMessage.textContent =
       error.message || "Host login failed.";
 
@@ -217,14 +251,16 @@ hostLoginForm.addEventListener("submit", async (event) => {
   }
 });
 
+// =====================================
 // HOST LOGOUT
+// =====================================
+
 hostLogout.addEventListener("click", async () => {
   hostLogout.disabled = true;
 
   try {
     await signOut(auth);
 
-    // RETURN TO HOMEPAGE
     hostDashboard.hidden = true;
     homePage.hidden = false;
 
@@ -237,6 +273,8 @@ hostLogout.addEventListener("click", async () => {
     });
 
   } catch (error) {
+    console.error("Host logout error:", error);
+
     alert("Logout failed. Please try again.");
 
   } finally {
