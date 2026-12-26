@@ -1,16 +1,19 @@
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
   getAuth,
-  signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  signInWithEmailAndPassword,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
   getFirestore,
   doc,
   getDoc
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -18,84 +21,53 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let mode = "student";
-
-// HTML elements
-const studentTab = document.querySelector("#studentTab");
-const hostTab = document.querySelector("#hostTab");
-
-const identity = document.querySelector("#identity");
-const identityLabel = document.querySelector("#identityLabel");
-
-const studentNameField = document.querySelector("#studentNameField");
-const studentName = document.querySelector("#studentName");
-
-const password = document.querySelector("#password");
-const passwordLabel = document.querySelector('label[for="password"]');
-
-const message = document.querySelector("#message");
+// STUDENT ELEMENTS
 const loginForm = document.querySelector("#loginForm");
-const loginButton = loginForm.querySelector(".primary");
+const identity = document.querySelector("#identity");
+const studentName = document.querySelector("#studentName");
+const password = document.querySelector("#password");
+const message = document.querySelector("#message");
 
-// Switch between Student and Host
-function setMode(next) {
+// HOST ELEMENTS
+const hostDialog = document.querySelector("#hostDialog");
+const openHostLogin = document.querySelector("#openHostLogin");
+const closeHostLogin = document.querySelector("#closeHostLogin");
+const hostLoginForm = document.querySelector("#hostLoginForm");
+const hostEmail = document.querySelector("#hostEmail");
+const hostPassword = document.querySelector("#hostPassword");
+const hostMessage = document.querySelector("#hostMessage");
 
-  mode = next;
+// OPEN AND CLOSE HOST LOGIN
+openHostLogin.addEventListener("click", () => {
+  hostDialog.showModal();
+});
 
-  studentTab.classList.toggle("active", mode === "student");
-  hostTab.classList.toggle("active", mode === "host");
+closeHostLogin.addEventListener("click", () => {
+  hostDialog.close();
+});
 
-  if (mode === "student") {
-
-    identityLabel.textContent = "VH Number";
-    identity.placeholder = "Enter your VH Number";
-    identity.type = "text";
-
-    studentNameField.style.display = "block";
-    studentName.required = true;
-
-    passwordLabel.textContent = "Test Passcode";
-    loginButton.textContent = "Start Test";
-
-  } else {
-
-    identityLabel.textContent = "Host Email";
-    identity.placeholder = "Enter your registered email";
-    identity.type = "email";
-
-    studentNameField.style.display = "none";
-    studentName.required = false;
-
-    passwordLabel.textContent = "Host Password";
-    loginButton.textContent = "Host Login";
-
+hostDialog.addEventListener("click", (event) => {
+  if (event.target === hostDialog) {
+    hostDialog.close();
   }
+});
 
-  identity.value = "";
-  studentName.value = "";
-  password.value = "";
-  message.textContent = "";
-}
-
-// Tab events
-studentTab.addEventListener("click", () => setMode("student"));
-hostTab.addEventListener("click", () => setMode("host"));
-
-// Login
+// STUDENT LOGIN
 loginForm.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
+  const button = loginForm.querySelector(".primary");
+
+  button.disabled = true;
   message.textContent = "Signing in...";
-  loginButton.disabled = true;
 
   try {
 
-    const raw = identity.value.trim();
+    const vhNumber = identity.value.trim();
 
-    const email = mode === "student"
-      ? `${raw.toLowerCase()}@vip.local`
-      : raw;
+    const email =
+      `${vhNumber.toLowerCase()}@vip.local`;
 
     const credential = await signInWithEmailAndPassword(
       auth,
@@ -103,52 +75,82 @@ loginForm.addEventListener("submit", async (event) => {
       password.value
     );
 
-    if (mode === "student") {
+    const profile = await getDoc(
+      doc(db, "students", credential.user.uid)
+    );
 
-      const profile = await getDoc(
-        doc(db, "students", credential.user.uid)
+    if (!profile.exists()) {
+      await signOut(auth);
+      throw new Error(
+        "Student profile not found. Please contact the host."
       );
-
-      if (!profile.exists()) {
-        throw new Error(
-          "Student profile was not found. Please contact the host."
-        );
-      }
-
-      const profileName = profile.data().name || "Student";
-
-      message.textContent = `Welcome, ${profileName}!`;
-
-      // Continue to your existing student test flow here.
-
-    } else {
-
-      const token = await credential.user.getIdTokenResult(true);
-
-      if (token.claims.host !== true) {
-
-        await auth.signOut();
-
-        throw new Error(
-          "This account is not authorised as a host."
-        );
-
-      }
-
-      message.textContent = "Host sign-in successful.";
-
-      // Continue to your existing host dashboard flow here.
-
     }
+
+    const profileData = profile.data();
+
+    message.textContent =
+      `Welcome, ${profileData.name || studentName.value.trim()}!`;
+
+    // Connect your student test page here.
 
   } catch (error) {
 
     message.textContent =
-      error.message || "Unable to sign in. Please check your details.";
+      error.message || "Unable to sign in.";
 
   } finally {
 
-    loginButton.disabled = false;
+    button.disabled = false;
+
+  }
+
+});
+
+// HOST LOGIN
+hostLoginForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const button = hostLoginForm.querySelector(".primary");
+
+  button.disabled = true;
+  hostMessage.textContent = "Verifying host access...";
+
+  try {
+
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      hostEmail.value.trim(),
+      hostPassword.value
+    );
+
+    const token =
+      await credential.user.getIdTokenResult(true);
+
+    if (token.claims.host !== true) {
+
+      await signOut(auth);
+
+      throw new Error(
+        "Access denied. This account is not authorised as a host."
+      );
+
+    }
+
+    hostMessage.textContent = "Host login successful.";
+
+    // Connect your host dashboard here.
+    // Example after creating the dashboard:
+    // window.location.href = "host-dashboard.html";
+
+  } catch (error) {
+
+    hostMessage.textContent =
+      error.message || "Host login failed.";
+
+  } finally {
+
+    button.disabled = false;
 
   }
 
