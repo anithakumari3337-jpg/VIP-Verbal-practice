@@ -570,3 +570,67 @@ input:focus {
   width: 100%;
   box-sizing: border-box;
 }
+
+/* BALANCED VIP HOME PAGE LAYOUT */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.inspiration {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.inspiration-content {
+  padding: 25px;
+}
+
+.quote-card {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+}
+
+.student-panel {
+  padding: 25px;
+}
+
+.student-panel form {
+  gap: 10px;
+}
+
+.student-panel input {
+  padding: 11px 13px;
+}
+
+.student-panel .primary {
+  margin-top: 8px;
+}
+
+.leaderboard {
+  margin-top: 0;
+  padding: 18px 22px;
+  box-sizing: border-box;
+}
+
+.leaderboard-description {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
