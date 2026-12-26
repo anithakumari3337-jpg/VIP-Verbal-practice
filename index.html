@@ -14,12 +14,34 @@
       <p>Sign in to continue to your verbal proficiency portal.</p>
       <div class="tabs"><button id="studentTab" class="active">Student</button><button id="hostTab">Host</button></div>
       <form id="loginForm">
-        <label id="identityLabel" for="identity">VH Number</label>
-        <input id="identity" autocomplete="username" placeholder="Enter your VH Number" required>
-        <label for="password">Passcode</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your passcode" required>
-        <button class="primary" type="submit">Sign in</button>
-      </form>
+  <label id="identityLabel" for="identity">VH Number</label>
+  <input
+    id="identity"
+    autocomplete="username"
+    placeholder="Enter your VH Number"
+    required
+  >
+
+  <div id="studentNameField">
+    <label for="studentName">Student Name</label>
+    <input
+      id="studentName"
+      type="text"
+      autocomplete="name"
+      placeholder="Enter your full name"
+    >
+  </div>
+
+  <label for="password">Test Passcode</label>
+  <input
+    id="password"
+    type="password"
+    placeholder="Enter examination passcode"
+    required
+  >
+
+  <button class="primary" type="submit">Start Test</button>
+</form>
       <p id="message" role="status"></p>
       <p class="small">Student accounts must be created by the portal administrator. Host access is restricted to authorised accounts.</p>
     </section>
