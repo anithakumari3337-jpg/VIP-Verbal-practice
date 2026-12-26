@@ -5,7 +5,11 @@ import { initializeApp } from
 import {
   getAuth,
   signInWithEmailAndPassword,
-  signOut
+  signInWithPopup,
+  linkWithPopup,
+  GoogleAuthProvider,
+  signOut,
+  unlink
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -25,6 +29,12 @@ import { firebaseConfig } from "./firebase-config.js";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  login_hint: "anithakumari337@gmail.com"
+});
 
 console.log("VIP Firebase Project:", app.options.projectId);
 
@@ -46,10 +56,15 @@ const message = document.querySelector("#loginMessage");
 const hostDialog = document.querySelector("#hostDialog");
 const openHostLogin = document.querySelector("#openHostLogin");
 const closeHostLogin = document.querySelector("#closeHostLogin");
-const hostLoginForm = document.querySelector("#hostLoginForm");
-const hostEmail = document.querySelector("#hostEmail");
-const hostPassword = document.querySelector("#hostPassword");
+const googleHostLogin = document.querySelector("#googleHostLogin");
+
+const hostLinkForm = document.querySelector("#hostLinkForm");
+const hostLinkEmail = document.querySelector("#hostLinkEmail");
+const hostLinkPassword = document.querySelector("#hostLinkPassword");
+
 const hostMessage = document.querySelector("#hostMessage");
+const hostLinkMessage = document.querySelector("#hostLinkMessage");
+
 const hostLogout = document.querySelector("#hostLogout");
 
 // =====================================
@@ -76,7 +91,7 @@ let lastQuoteIndex = -1;
 function changeMotivationalQuotes() {
   const quoteCards = document.querySelectorAll(".quote-card");
 
-  if (quoteCards.length === 0) return;
+  if (!quoteCards.length) return;
 
   let newIndex;
 
@@ -91,12 +106,11 @@ function changeMotivationalQuotes() {
 
   lastQuoteIndex = newIndex;
 
-  const secondIndex =
-    (newIndex + 1) % motivationalQuotes.length;
-
   const selectedQuotes = [
     motivationalQuotes[newIndex],
-    motivationalQuotes[secondIndex]
+    motivationalQuotes[
+      (newIndex + 1) % motivationalQuotes.length
+    ]
   ];
 
   quoteCards.forEach((card, index) => {
@@ -169,8 +183,6 @@ loginForm.addEventListener("submit", async (event) => {
 
     changeMotivationalQuotes();
 
-    // Student test functionality will be connected next.
-
   } catch (error) {
     console.error("Student login error:", error);
 
@@ -183,71 +195,137 @@ loginForm.addEventListener("submit", async (event) => {
 });
 
 // =====================================
-// HOST LOGIN
+// FIRST-TIME GOOGLE ACCOUNT CONNECTION
 // =====================================
 
-hostLoginForm.addEventListener("submit", async (event) => {
+hostLinkForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const button = hostLoginForm.querySelector(".primary");
+  const button = hostLinkForm.querySelector(
+    "button[type='submit']"
+  );
 
   button.disabled = true;
-  hostMessage.textContent = "Verifying host access...";
+
+  hostLinkMessage.textContent =
+    "Connecting your Google account...";
 
   try {
-    const email = hostEmail.value.trim();
+    const email = hostLinkEmail.value
+      .trim()
+      .toLowerCase();
 
-    // TEMPORARY DIAGNOSTIC INFORMATION
-    console.log("HOST EMAIL:", email);
-    console.log("FIREBASE PROJECT:", app.options.projectId);
-    console.log("AUTH DOMAIN:", app.options.authDomain);
+    if (email !== "anithakumari337@gmail.com") {
+      throw new Error(
+        "Only the authorised Host email can be linked."
+      );
+    }
 
-    // FIREBASE AUTHENTICATION
+    // Sign in to the EXISTING Host Firebase account.
     const credential = await signInWithEmailAndPassword(
       auth,
       email,
-      hostPassword.value
+      hostLinkPassword.value
     );
 
-    console.log("HOST AUTHENTICATION SUCCESSFUL");
+    // Link Google to that same Firebase account.
+    const result = await linkWithPopup(
+      credential.user,
+      googleProvider
+    );
 
-    // REFRESH TOKEN AND CHECK HOST PERMISSION
-    const token =
-      await credential.user.getIdTokenResult(true);
+    const linkedEmail = result.user.providerData.find(
+      provider => provider.providerId === "google.com"
+    )?.email?.toLowerCase();
 
-    console.log("HOST CLAIM:", token.claims.host);
+    if (linkedEmail !== email) {
+      await unlink(result.user, "google.com");
+      await signOut(auth);
+
+      throw new Error(
+        "Please select the authorised Google account: " + email
+      );
+    }
+
+    await signOut(auth);
+
+    hostLinkPassword.value = "";
+
+    hostLinkMessage.textContent =
+      "Google account connected successfully! You can now use Continue with Google.";
+
+    console.log("Google account linked to existing Host UID.");
+
+  } catch (error) {
+    console.error("Google linking error:", error);
+
+    hostLinkMessage.textContent =
+      error.message || "Unable to connect Google account.";
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// =====================================
+// GOOGLE HOST LOGIN
+// =====================================
+
+googleHostLogin.addEventListener("click", async () => {
+  googleHostLogin.disabled = true;
+
+  hostMessage.textContent =
+    "Verifying Google account...";
+
+  try {
+    const result = await signInWithPopup(
+      auth,
+      googleProvider
+    );
+
+    const email = result.user.email?.toLowerCase();
+
+    if (email !== "anithakumari337@gmail.com") {
+      await signOut(auth);
+
+      throw new Error(
+        "Access denied. Please use the authorised Host Google account."
+      );
+    }
+
+    // Verify the existing Host permission.
+    const token = await result.user.getIdTokenResult(true);
 
     if (token.claims.host !== true) {
       await signOut(auth);
 
       throw new Error(
-        "Access denied. This account is not authorised as a host."
+        "Host permission not found. Please contact the administrator."
       );
     }
-
-    // OPEN HOST DASHBOARD
-    hostMessage.textContent = "Host login successful.";
 
     hostDialog.close();
 
     homePage.hidden = true;
     hostDashboard.hidden = false;
 
+    hostMessage.textContent = "";
+
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
 
-    hostLoginForm.reset();
+    console.log("Google Host Login successful.");
 
   } catch (error) {
-    console.error("Host login error:", error);
+    console.error("Google Host Login error:", error);
 
     hostMessage.textContent =
-      error.message || "Host login failed.";
+      error.message || "Google login failed.";
 
   } finally {
-    button.disabled = false;
+    googleHostLogin.disabled = false;
   }
 });
 
@@ -265,7 +343,8 @@ hostLogout.addEventListener("click", async () => {
     homePage.hidden = false;
 
     hostMessage.textContent = "";
-    hostLoginForm.reset();
+
+    hostLoginFormReset();
 
     window.scrollTo({
       top: 0,
@@ -273,7 +352,7 @@ hostLogout.addEventListener("click", async () => {
     });
 
   } catch (error) {
-    console.error("Host logout error:", error);
+    console.error("Logout error:", error);
 
     alert("Logout failed. Please try again.");
 
@@ -281,3 +360,11 @@ hostLogout.addEventListener("click", async () => {
     hostLogout.disabled = false;
   }
 });
+
+// =====================================
+// RESET FIRST-TIME HOST SETUP FORM
+// =====================================
+
+function hostLoginFormReset() {
+  hostLinkForm.reset();
+}
