@@ -33,7 +33,7 @@ const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 googleProvider.setCustomParameters({
-  login_hint: "anithakumari337@gmail.com"
+  login_hint: "anithakumari3337@gmail.com"
 });
 
 console.log("VIP Firebase Project:", app.options.projectId);
