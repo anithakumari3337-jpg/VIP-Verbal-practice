@@ -18,9 +18,14 @@ import {
 
 import { firebaseConfig } from "./firebase-config.js";
 
+// FIREBASE INITIALIZATION
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+// PAGE ELEMENTS
+const homePage = document.querySelector("#homePage");
+const hostDashboard = document.querySelector("#hostDashboard");
 
 // STUDENT ELEMENTS
 const loginForm = document.querySelector("#loginForm");
@@ -37,6 +42,7 @@ const hostLoginForm = document.querySelector("#hostLoginForm");
 const hostEmail = document.querySelector("#hostEmail");
 const hostPassword = document.querySelector("#hostPassword");
 const hostMessage = document.querySelector("#hostMessage");
+const hostLogout = document.querySelector("#hostLogout");
 
 // MOTIVATIONAL QUOTES
 const motivationalQuotes = [
@@ -91,15 +97,17 @@ function changeMotivationalQuotes() {
   });
 }
 
-// OPEN AND CLOSE HOST LOGIN
+// OPEN HOST LOGIN
 openHostLogin.addEventListener("click", () => {
   hostDialog.showModal();
 });
 
+// CLOSE HOST LOGIN
 closeHostLogin.addEventListener("click", () => {
   hostDialog.close();
 });
 
+// CLOSE POPUP WHEN CLICKING OUTSIDE
 hostDialog.addEventListener("click", (event) => {
   if (event.target === hostDialog) {
     hostDialog.close();
@@ -108,7 +116,6 @@ hostDialog.addEventListener("click", (event) => {
 
 // STUDENT LOGIN
 loginForm.addEventListener("submit", async (event) => {
-
   event.preventDefault();
 
   const button = loginForm.querySelector(".primary");
@@ -117,7 +124,6 @@ loginForm.addEventListener("submit", async (event) => {
   message.textContent = "Signing in...";
 
   try {
-
     const vhNumber = identity.value.trim();
 
     const email =
@@ -135,6 +141,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     if (!profile.exists()) {
       await signOut(auth);
+
       throw new Error(
         "Student profile not found. Please contact the host."
       );
@@ -145,27 +152,21 @@ loginForm.addEventListener("submit", async (event) => {
     message.textContent =
       `Welcome, ${profileData.name || studentName.value.trim()}!`;
 
-    // CHANGE MOTIVATIONAL QUOTES AFTER SUCCESSFUL LOGIN
     changeMotivationalQuotes();
 
-    // Connect your student test page here.
+    // Student test functionality will be connected next.
 
   } catch (error) {
-
     message.textContent =
       error.message || "Unable to sign in.";
 
   } finally {
-
     button.disabled = false;
-
   }
-
 });
 
 // HOST LOGIN
 hostLoginForm.addEventListener("submit", async (event) => {
-
   event.preventDefault();
 
   const button = hostLoginForm.querySelector(".primary");
@@ -174,7 +175,6 @@ hostLoginForm.addEventListener("submit", async (event) => {
   hostMessage.textContent = "Verifying host access...";
 
   try {
-
     const credential = await signInWithEmailAndPassword(
       auth,
       hostEmail.value.trim(),
@@ -184,29 +184,62 @@ hostLoginForm.addEventListener("submit", async (event) => {
     const token =
       await credential.user.getIdTokenResult(true);
 
+    // VERIFY HOST AUTHORIZATION
     if (token.claims.host !== true) {
-
       await signOut(auth);
 
       throw new Error(
         "Access denied. This account is not authorised as a host."
       );
-
     }
 
+    // OPEN HOST DASHBOARD
     hostMessage.textContent = "Host login successful.";
 
-    // Connect your host dashboard here.
+    hostDialog.close();
+
+    homePage.hidden = true;
+    hostDashboard.hidden = false;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    hostLoginForm.reset();
 
   } catch (error) {
-
     hostMessage.textContent =
       error.message || "Host login failed.";
 
   } finally {
-
     button.disabled = false;
-
   }
+});
 
+// HOST LOGOUT
+hostLogout.addEventListener("click", async () => {
+  hostLogout.disabled = true;
+
+  try {
+    await signOut(auth);
+
+    // RETURN TO HOMEPAGE
+    hostDashboard.hidden = true;
+    homePage.hidden = false;
+
+    hostMessage.textContent = "";
+    hostLoginForm.reset();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    alert("Logout failed. Please try again.");
+
+  } finally {
+    hostLogout.disabled = false;
+  }
 });
