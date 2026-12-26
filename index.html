@@ -29,10 +29,9 @@
     <!-- MAIN CONTENT -->
     <main class="main-layout">
 
-      <!-- LEFT COLUMN: MOTIVATION AND LEADERBOARD -->
+      <!-- LEFT COLUMN: MOTIVATIONAL QUOTES -->
       <div class="left-column">
 
-        <!-- MOTIVATIONAL SECTION -->
         <section class="inspiration">
           <div class="inspiration-content">
 
@@ -72,7 +71,62 @@
           </div>
         </section>
 
-        <!-- STUDENT LEADERBOARD -->
+      </div>
+
+      <!-- RIGHT COLUMN: STUDENT LOGIN -->
+      <div class="right-column">
+
+        <section class="panel student-panel">
+
+          <div class="panel-heading">
+            <span class="small-label">WELCOME STUDENTS</span>
+            <h2>Student Login</h2>
+            <p>Enter your details to begin your verbal assessment.</p>
+          </div>
+
+          <form id="loginForm">
+
+            <label for="identity">VH Number</label>
+            <input
+              type="text"
+              id="identity"
+              placeholder="Enter your VH Number"
+              required
+            >
+
+            <div id="studentNameField">
+              <label for="studentName">Student Name</label>
+              <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+                required
+              >
+            </div>
+
+            <label for="password">Test Passcode</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter the passcode given by your trainer"
+              required
+            >
+
+            <button type="submit" class="primary">
+              Start Test
+            </button>
+
+            <p id="loginMessage" class="message" aria-live="polite"></p>
+
+          </form>
+
+          <p class="login-note">
+            Use the details provided by your verbal trainer.
+          </p>
+
+        </section>
+
+        <!-- STUDENT LEADERBOARD: BELOW LOGIN -->
         <section class="leaderboard">
 
           <div class="leaderboard-heading">
@@ -80,6 +134,7 @@
               <span class="small-label">STUDENT ACHIEVEMENTS</span>
               <h2>Leaderboard</h2>
             </div>
+
             <span class="leaderboard-icon">🏆</span>
           </div>
 
@@ -96,57 +151,6 @@
         </section>
 
       </div>
-
-      <!-- RIGHT COLUMN: STUDENT LOGIN -->
-      <section class="panel student-panel">
-
-        <div class="panel-heading">
-          <span class="small-label">WELCOME STUDENTS</span>
-          <h2>Student Login</h2>
-          <p>Enter your details to begin your verbal assessment.</p>
-        </div>
-
-        <form id="loginForm">
-
-          <label for="identity">VH Number</label>
-          <input
-            type="text"
-            id="identity"
-            placeholder="Enter your VH Number"
-            required
-          >
-
-          <div id="studentNameField">
-            <label for="studentName">Student Name</label>
-            <input
-              type="text"
-              id="studentName"
-              placeholder="Enter your name"
-              required
-            >
-          </div>
-
-          <label for="password">Test Passcode</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter the passcode given by your trainer"
-            required
-          >
-
-          <button type="submit" class="primary">
-            Start Test
-          </button>
-
-          <p id="loginMessage" class="message" aria-live="polite"></p>
-
-        </form>
-
-        <p class="login-note">
-          Use the details provided by your verbal trainer.
-        </p>
-
-      </section>
 
     </main>
 
