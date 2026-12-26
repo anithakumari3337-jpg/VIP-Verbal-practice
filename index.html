@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>VIP - Verbal Intelligence Practice</title>
+
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -13,17 +15,24 @@
 
     <!-- HEADER -->
     <header class="header">
+
       <div class="brand">
         <div class="logo">VIP</div>
+
         <div class="brand-text">
           <h1>Verbal Intelligence Practice</h1>
           <p>Learn • Practise • Improve • Succeed</p>
         </div>
       </div>
 
-      <button type="button" id="openHostLogin" class="host-access">
+      <button
+        type="button"
+        id="openHostLogin"
+        class="host-access"
+      >
         Host Login
       </button>
+
     </header>
 
     <!-- MAIN HOMEPAGE -->
@@ -31,12 +40,18 @@
 
       <!-- LEFT COLUMN -->
       <div class="left-column">
+
         <section class="inspiration">
+
           <div class="inspiration-content">
 
-            <span class="small-label">YOUR JOURNEY STARTS HERE</span>
+            <span class="small-label">
+              YOUR JOURNEY STARTS HERE
+            </span>
 
-            <h2>Improve Your English. Build Your Confidence.</h2>
+            <h2>
+              Improve Your English. Build Your Confidence.
+            </h2>
 
             <p>
               Every practice session takes you one step closer
@@ -61,6 +76,7 @@
 
             <div class="vip-promise">
               <h3>The VIP Promise</h3>
+
               <p>
                 Learn with purpose. Practise with confidence.
                 Communicate with clarity.
@@ -68,7 +84,9 @@
             </div>
 
           </div>
+
         </section>
+
       </div>
 
       <!-- RIGHT COLUMN -->
@@ -78,14 +96,23 @@
         <section class="panel student-panel">
 
           <div class="panel-heading">
-            <span class="small-label">WELCOME STUDENTS</span>
+
+            <span class="small-label">
+              WELCOME STUDENTS
+            </span>
+
             <h2>Student Login</h2>
-            <p>Enter your details to begin your verbal assessment.</p>
+
+            <p>
+              Enter your details to begin your verbal assessment.
+            </p>
+
           </div>
 
           <form id="loginForm">
 
             <label for="identity">VH Number</label>
+
             <input
               type="text"
               id="identity"
@@ -94,18 +121,22 @@
             >
 
             <div id="studentNameField">
+
               <label for="studentName">Student Name</label>
+
               <input
                 type="text"
                 id="studentName"
                 placeholder="Enter your name"
                 required
               >
+
             </div>
 
             <label for="password">Test Passcode</label>
 
             <div class="password-wrapper">
+
               <input
                 type="password"
                 id="password"
@@ -120,13 +151,18 @@
                 aria-label="Show password"
                 aria-pressed="false"
               >👁</button>
+
             </div>
 
             <button type="submit" class="primary">
               Start Test
             </button>
 
-            <p id="loginMessage" class="message" aria-live="polite"></p>
+            <p
+              id="loginMessage"
+              class="message"
+              aria-live="polite"
+            ></p>
 
           </form>
 
@@ -140,48 +176,78 @@
         <section class="leaderboard">
 
           <div class="leaderboard-heading">
+
             <div>
-              <span class="small-label">STUDENT ACHIEVEMENTS</span>
+
+              <span class="small-label">
+                STUDENT ACHIEVEMENTS
+              </span>
+
               <h2>Leaderboard</h2>
+
             </div>
 
             <span class="leaderboard-icon">🏆</span>
+
           </div>
 
           <p class="leaderboard-description">
             Celebrate learning, practice and progress!
           </p>
 
-          <div id="leaderboardList" class="leaderboard-list">
+          <div
+            id="leaderboardList"
+            class="leaderboard-list"
+          >
+
             <p class="empty-leaderboard">
               Leaderboard results will appear here after scores are published.
             </p>
+
           </div>
 
         </section>
 
       </div>
+
     </main>
 
     <!-- HOST DASHBOARD -->
-    <section id="hostDashboard" class="host-dashboard" hidden>
+    <section
+      id="hostDashboard"
+      class="host-dashboard"
+      hidden
+    >
 
       <div class="dashboard-heading">
-        <span class="small-label">VIP ADMINISTRATION</span>
+
+        <span class="small-label">
+          VIP ADMINISTRATION
+        </span>
+
         <h2>Host Dashboard</h2>
-        <p>Manage tests, questions and student performance.</p>
+
+        <p>
+          Manage tests, questions and student performance.
+        </p>
+
       </div>
 
       <div class="dashboard-grid">
 
         <!-- CREATE TEST -->
         <div class="dashboard-card">
+
           <h3>Create New Test</h3>
-          <p>Create an assessment for your students.</p>
+
+          <p>
+            Create an assessment for your students.
+          </p>
 
           <form id="createTestForm">
 
             <label for="testTitle">Test Name</label>
+
             <input
               type="text"
               id="testTitle"
@@ -190,6 +256,7 @@
             >
 
             <label for="testPasscode">Test Passcode</label>
+
             <input
               type="text"
               id="testPasscode"
@@ -197,7 +264,10 @@
               required
             >
 
-            <label for="testDuration">Duration (minutes)</label>
+            <label for="testDuration">
+              Duration (minutes)
+            </label>
+
             <input
               type="number"
               id="testDuration"
@@ -210,17 +280,27 @@
               Create Test
             </button>
 
-            <p id="createTestMessage" class="message"></p>
+            <p
+              id="createTestMessage"
+              class="message"
+            ></p>
 
           </form>
+
         </div>
 
         <!-- BULK QUESTION UPLOAD -->
         <div class="dashboard-card">
-          <h3>Bulk Question Upload</h3>
-          <p>Upload your questions using a CSV file.</p>
 
-          <label for="questionFile">Choose CSV File</label>
+          <h3>Bulk Question Upload</h3>
+
+          <p>
+            Upload your questions using a CSV file.
+          </p>
+
+          <label for="questionFile">
+            Choose CSV File
+          </label>
 
           <input
             type="file"
@@ -236,27 +316,41 @@
             Upload Questions
           </button>
 
-          <p id="uploadMessage" class="message"></p>
+          <p
+            id="uploadMessage"
+            class="message"
+          ></p>
+
         </div>
 
         <!-- TEST MANAGEMENT -->
         <div class="dashboard-card">
+
           <h3>Manage Tests</h3>
-          <p>View and manage the tests you have created.</p>
+
+          <p>
+            View and manage the tests you have created.
+          </p>
 
           <div id="testList">
             <p>No tests available yet.</p>
           </div>
+
         </div>
 
         <!-- STUDENT RESULTS -->
         <div class="dashboard-card">
+
           <h3>Student Results</h3>
-          <p>Monitor student scores and performance.</p>
+
+          <p>
+            Monitor student scores and performance.
+          </p>
 
           <div id="studentResults">
             <p>Student results will appear here.</p>
           </div>
+
         </div>
 
       </div>
@@ -273,14 +367,24 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-      <p>© 2026 VIP – Verbal Intelligence Practice</p>
-      <p>Learn • Practise • Achieve</p>
+
+      <p>
+        © 2026 VIP – Verbal Intelligence Practice
+      </p>
+
+      <p>
+        Learn • Practise • Achieve
+      </p>
+
     </footer>
 
   </div>
 
-  <!-- HOST LOGIN POPUP -->
-  <dialog id="hostDialog" class="host-dialog">
+  <!-- GOOGLE HOST LOGIN POPUP -->
+  <dialog
+    id="hostDialog"
+    class="host-dialog"
+  >
 
     <div class="host-dialog-content">
 
@@ -291,63 +395,102 @@
         aria-label="Close"
       >&times;</button>
 
-      <span class="small-label">RESTRICTED ACCESS</span>
+      <span class="small-label">
+        RESTRICTED ACCESS
+      </span>
 
       <h2>Host Login</h2>
 
-      <p>Authorized trainer access only.</p>
+      <p>
+        Authorized trainer access only.
+      </p>
 
-      <form id="hostLoginForm">
+      <!-- GOOGLE SIGN IN -->
+      <button
+        type="button"
+        id="googleHostLogin"
+        class="primary"
+      >
+        Continue with Google
+      </button>
 
-        <label for="hostEmail">Host Email</label>
+      <p
+        id="hostMessage"
+        class="message"
+        aria-live="polite"
+      ></p>
 
-        <input
-          type="email"
-          id="hostEmail"
-          placeholder="Enter host email"
-          required
-        >
+      <!-- FIRST-TIME ACCOUNT LINKING -->
+      <details class="host-link-setup">
 
-        <label for="hostPassword">Password</label>
+        <summary>
+          First-time Google account setup
+        </summary>
 
-        <div class="password-wrapper">
+        <p>
+          Connect your existing Host account to Google once.
+        </p>
+
+        <form id="hostLinkForm">
+
+          <label for="hostLinkEmail">
+            Existing Host Email
+          </label>
+
+          <input
+            type="email"
+            id="hostLinkEmail"
+            value="anithakumari337@gmail.com"
+            required
+          >
+
+          <label for="hostLinkPassword">
+            Existing Host Password
+          </label>
+
           <input
             type="password"
-            id="hostPassword"
-            placeholder="Enter password"
+            id="hostLinkPassword"
+            placeholder="Enter your existing Host password"
             required
           >
 
           <button
-            type="button"
-            class="toggle-password"
-            data-target="hostPassword"
-            aria-label="Show password"
-            aria-pressed="false"
-          >👁</button>
-        </div>
+            type="submit"
+            class="primary"
+          >
+            Connect Google Account
+          </button>
 
-        <button type="submit" class="primary">
-          Login as Host
-        </button>
+          <p
+            id="hostLinkMessage"
+            class="message"
+            aria-live="polite"
+          ></p>
 
-        <p id="hostMessage" class="message" aria-live="polite"></p>
+        </form>
 
-      </form>
+      </details>
 
     </div>
 
   </dialog>
 
   <!-- JAVASCRIPT -->
-  <script type="module" src="app.js"></script>
+  <script
+    type="module"
+    src="app.js"
+  ></script>
 
-  <!-- SHOW / HIDE PASSWORD -->
+  <!-- SHOW / HIDE STUDENT PASSWORD -->
   <script>
     document.querySelectorAll(".toggle-password").forEach(button => {
+
       button.addEventListener("click", () => {
 
-        const input = document.getElementById(button.dataset.target);
+        const input = document.getElementById(
+          button.dataset.target
+        );
 
         if (!input) return;
 
@@ -366,7 +509,9 @@
           "aria-pressed",
           String(isHidden)
         );
+
       });
+
     });
   </script>
 
