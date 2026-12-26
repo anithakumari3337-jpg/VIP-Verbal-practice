@@ -1,108 +1,253 @@
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#101b3b,#263b70 55%,#6d4ca0);color:#17213a;display:grid;place-items:center;padding:24px}.page{width:min(760px,100%)}header{display:flex;align-items:center;gap:16px;color:white;margin-bottom:24px}.logo{width:64px;height:64px;border-radius:20px;background:#fff;color:#283d79;display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 12px 35px #0003}h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{margin:5px 0 0;color:#dce5ff}.panel{background:#fff;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 70px #0004}.panel h2{margin:0 0 8px;font-size:27px}.panel>p{color:#68738c}.tabs{display:flex;gap:8px;margin:25px 0}.tabs button{flex:1;border:1px solid #dbe1ef;background:#f5f7fc;border-radius:12px;padding:12px;font-weight:700;color:#34415f;cursor:pointer}.tabs button.active{background:#e9edff;border-color:#6578d8;color:#293d9b}label{display:block;margin:16px 0 7px;font-weight:700;font-size:14px}input{width:100%;padding:14px;border:1px solid #d6ddec;border-radius:12px;font-size:16px;outline:none}input:focus{border-color:#596ed0;box-shadow:0 0 0 3px #596ed022}.primary{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#354db4,#7653c7);color:white;font-weight:800;font-size:16px;cursor:pointer}#message{min-height:22px;font-weight:600}.small{font-size:12px;line-height:1.5;color:#7a8498}footer{text-align:center;color:#dce5ff;font-size:12px;margin-top:18px}
 
-/* VIP Inspirational Section */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    background: linear-gradient(135deg, #101b3b, #263b70 55%, #6d4ca0);
+    color: #17213a;
+    padding: 20px;
+}
+
+.page {
+    width: min(1400px, 100%);
+    margin: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: #fff;
+    color: #283d79;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    box-shadow: 0 12px 35px #0003;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #dce5ff;
+}
+
+/* SIDE BY SIDE LAYOUT */
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* LOGIN PANEL */
+
+.panel {
+    background: #fff;
+    border-radius: 24px;
+    padding: clamp(22px, 3vw, 38px);
+    box-shadow: 0 25px 70px #0004;
+    width: 100%;
+}
+
+.panel h2 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+.panel > p {
+    color: #68738c;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.tabs button {
+    flex: 1;
+    border: 1px solid #dbe1ef;
+    background: #f5f7fc;
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 700;
+    color: #34415f;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #e9edff;
+    border-color: #6578d8;
+    color: #293d9b;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6ddec;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #596ed0;
+    box-shadow: 0 0 0 3px #596ed022;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #354db4, #7653c7);
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#message {
+    min-height: 22px;
+    font-weight: 600;
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #7a8498;
+}
+
+/* VIP INSPIRATIONAL SECTION */
 
 .inspiration {
-  margin: 45px auto 30px;
-  padding: 35px 20px;
-  max-width: 1100px;
-  text-align: center;
-  background: linear-gradient(135deg, #101c38, #24365b);
-  border-radius: 22px;
-  color: #ffffff;
+    margin: 0;
+    padding: 30px 22px;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    background: linear-gradient(135deg, #101c38, #24365b);
+    border-radius: 22px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .inspiration-heading {
-  margin-bottom: 30px;
+    margin-bottom: 15px;
 }
 
 .gold-label {
-  color: #e9c875;
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: bold;
+    color: #e9c875;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
 }
 
 .inspiration-heading h2 {
-  font-size: 34px;
-  margin: 12px 0;
-  color: #f4d58b;
+    font-size: 32px;
+    margin: 12px 0;
+    color: #f4d58b;
 }
 
 .inspiration-heading p {
-  color: #d8e0ef;
-  font-size: 15px;
+    color: #d8e0ef;
+    font-size: 15px;
 }
 
+/* THREE MOTIVATIONAL CARDS */
+
 .quote-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin: 25px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 15px 0;
 }
 
 .quote-card {
-  background: rgba(255,255,255,0.09);
-  border: 1px solid rgba(233,200,117,0.4);
-  padding: 24px 16px;
-  border-radius: 16px;
-  transition: transform 0.3s ease;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(233,200,117,0.4);
+    padding: 15px 12px;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
 }
 
 .quote-card:hover {
-  transform: translateY(-6px);
+    transform: translateY(-4px);
 }
 
 .quote-icon {
-  color: #f4d58b;
-  font-size: 27px;
+    color: #f4d58b;
+    font-size: 24px;
 }
 
 .quote-card h3 {
-  color: #f4d58b;
-  margin: 12px 0;
+    color: #f4d58b;
+    margin: 8px 0;
 }
 
 .quote-card p {
-  color: #ffffff;
-  font-size: 16px;
-  line-height: 1.6;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .quote-card small {
-  display: block;
-  color: #cbd5e5;
-  line-height: 1.6;
-  margin-top: 12px;
+    display: block;
+    color: #cbd5e5;
+    line-height: 1.5;
+    margin-top: 8px;
 }
 
 .vip-message {
-  margin-top: 30px;
-  padding: 25px 15px;
-  border-top: 1px solid rgba(233,200,117,0.5);
+    margin-top: 15px;
+    padding: 18px 10px;
+    border-top: 1px solid rgba(233,200,117,0.5);
 }
 
 .vip-message h2 {
-  color: #f4d58b;
-  letter-spacing: 3px;
+    color: #f4d58b;
+    letter-spacing: 3px;
 }
 
 .vip-message p {
-  font-size: 19px;
-  font-weight: bold;
+    font-size: 17px;
+    font-weight: bold;
 }
 
 .vip-message span {
-  color: #e9c875;
-  font-size: 14px;
+    color: #e9c875;
+    font-size: 13px;
 }
 
-@media (max-width: 700px) {
-  .quote-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .inspiration-heading h2 {
-    font-size: 27px;
-  }
-}
+footer {
+    text-align: center;
+    color: #dce5ff;
+    font-size:
