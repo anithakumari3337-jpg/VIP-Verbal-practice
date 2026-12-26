@@ -545,4 +545,28 @@ input:focus {
         padding: 23px;
     }
 }
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
 
+.left-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.inspiration {
+  width: 100%;
+}
+
+.student-panel {
+  width: 100%;
+}
+
+.leaderboard {
+  margin-top: 25px;
+  width: 100%;
+  box-sizing: border-box;
+}
