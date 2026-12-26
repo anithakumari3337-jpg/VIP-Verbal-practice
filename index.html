@@ -1,192 +1,199 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VIP | Verbal Intelligence Practice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP - Verbal Intelligence Practice</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-<main class="page">
+  <div class="page">
 
-  <header>
-    <div class="logo">VIP</div>
-    <div class="brand">
-      <h1>Verbal Intelligence Practice</h1>
-      <p>Learn. Practise. Progress.</p>
-    </div>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">VIP</div>
+        <div class="brand-text">
+          <h1>Verbal Intelligence Practice</h1>
+          <p>Learn • Practise • Improve • Succeed</p>
+        </div>
+      </div>
 
-    <button id="openHostLogin" class="host-access">
-      Host Login
-    </button>
-  </header>
+      <!-- HOST LOGIN AT TOP RIGHT -->
+      <button type="button" id="openHostLogin" class="host-access">
+        Host Login
+      </button>
+    </header>
 
-  <div class="main-layout">
+    <!-- MAIN CONTENT -->
+    <main class="main-layout">
 
-    <div class="left-column">
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
 
-      <!-- STUDENT LOGIN -->
-      <section class="panel">
-        <h2>Welcome to VIP</h2>
-        <p>Sign in to continue to your verbal proficiency portal.</p>
+        <!-- STUDENT LOGIN -->
+        <section class="panel student-panel">
+          <div class="panel-heading">
+            <span class="small-label">WELCOME STUDENTS</span>
+            <h2>Student Login</h2>
+            <p>Enter your details to begin your verbal assessment.</p>
+          </div>
 
-        <form id="loginForm">
+          <form id="loginForm">
 
-          <label for="identity">VH Number</label>
-          <input
-            id="identity"
-            autocomplete="username"
-            placeholder="Enter your VH Number"
-            required
-          >
-
-          <div id="studentNameField">
-            <label for="studentName">Student Name</label>
+            <label for="identity">VH Number</label>
             <input
-              id="studentName"
               type="text"
-              autocomplete="name"
-              placeholder="Enter your full name"
+              id="identity"
+              placeholder="Enter your VH Number"
               required
             >
+
+            <div id="studentNameField">
+              <label for="studentName">Student Name</label>
+              <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+                required
+              >
+            </div>
+
+            <label for="password">Test Passcode</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter the passcode given by your trainer"
+              required
+            >
+
+            <button type="submit" class="primary">
+              Start Test
+            </button>
+
+            <p id="loginMessage" class="message" aria-live="polite"></p>
+          </form>
+
+          <p class="login-note">
+            Use the details provided by your verbal trainer.
+          </p>
+        </section>
+
+        <!-- STUDENT LEADERBOARD -->
+        <section class="leaderboard">
+          <div class="leaderboard-heading">
+            <div>
+              <span class="small-label">STUDENT ACHIEVEMENTS</span>
+              <h2>Leaderboard</h2>
+            </div>
+            <span class="leaderboard-icon">🏆</span>
           </div>
 
-          <label for="password">Test Passcode</label>
-          <input
-            id="password"
-            type="password"
-            placeholder="Enter examination passcode"
-            required
-          >
+          <p class="leaderboard-description">
+            Celebrate learning, practice and progress!
+          </p>
 
-          <button class="primary" type="submit">
-            Start Test
-          </button>
-        </form>
-
-        <p id="message" role="status"></p>
-
-        <p class="small">
-          Student accounts must be created by the portal administrator.
-        </p>
-      </section>
-
-      <!-- STUDENT LEADERBOARD -->
-      <section class="leaderboard">
-        <div class="leaderboard-heading">
-          <span>🏆</span>
-          <div>
-            <h2>Student Leaderboard</h2>
-            <p>Recognising learning and achievement</p>
+          <div id="leaderboardList" class="leaderboard-list">
+            <p class="empty-leaderboard">
+              Leaderboard results will appear here after scores are published.
+            </p>
           </div>
-        </div>
+        </section>
 
-        <div class="leaderboard-table">
-          <div class="leaderboard-row leaderboard-header">
-            <span>Rank</span>
-            <span>Student Name</span>
-            <span>Score</span>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <section class="inspiration">
+        <div class="inspiration-content">
+          <span class="small-label">YOUR JOURNEY STARTS HERE</span>
+
+          <h2>Improve Your English. Build Your Confidence.</h2>
+
+          <p>
+            Every practice session takes you one step closer to becoming
+            a confident communicator.
+          </p>
+
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>
+              Practice makes progress. Every question is an opportunity
+              to learn something new.
+            </p>
           </div>
 
-          <div id="leaderboardEntries">
-            <p class="leaderboard-empty">
-              Rankings will appear after test results are published.
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>
+              Believe in your ability. Keep learning, keep improving
+              and keep moving forward.
+            </p>
+          </div>
+
+          <div class="vip-promise">
+            <h3>The VIP Promise</h3>
+            <p>
+              Learn with purpose. Practise with confidence.
+              Communicate with clarity.
             </p>
           </div>
         </div>
       </section>
 
-    </div>
+    </main>
 
-    <!-- EXISTING INSPIRATIONAL SECTION -->
-    <section class="inspiration">
-
-      <div class="inspiration-heading">
-        <span class="gold-label">YOUR JOURNEY STARTS HERE</span>
-        <h2>Think. Learn. Grow.</h2>
-        <p>Knowledge builds confidence. Practice creates excellence.</p>
-      </div>
-
-      <div class="quote-grid">
-
-        <div class="quote-card">
-          <span class="quote-icon">✦</span>
-          <h3>Believe in Yourself</h3>
-          <p>"Every expert was once a beginner."</p>
-          <small>Start where you are. Keep moving forward.</small>
-        </div>
-
-        <div class="quote-card">
-          <span class="quote-icon">✦</span>
-          <h3>Never Give Up</h3>
-          <p>"Small steps every day lead to big achievements."</p>
-          <small>Consistency is more powerful than perfection.</small>
-        </div>
-
-        <div class="quote-card">
-          <span class="quote-icon">✦</span>
-          <h3>Life Lesson</h3>
-          <p>"Your attitude determines your direction."</p>
-          <small>Learn from yesterday. Live today. Prepare for tomorrow.</small>
-        </div>
-
-      </div>
-
-      <div class="vip-message">
-        <h2>THE VIP PROMISE</h2>
-        <p>
-          Learn with confidence. Practise with dedication.
-          Grow with wisdom.
-        </p>
-        <span>Every question is an opportunity to become better.</span>
-      </div>
-
-    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2026 VIP – Verbal Intelligence Practice</p>
+      <p>Learn • Practise • Achieve</p>
+    </footer>
 
   </div>
 
-  <footer>© VIP – Verbal Intelligence Practice</footer>
+  <!-- HOST LOGIN POPUP -->
+  <dialog id="hostDialog" class="host-dialog">
+    <div class="host-dialog-content">
 
-</main>
+      <button
+        type="button"
+        id="closeHostLogin"
+        class="close-dialog"
+        aria-label="Close"
+      >&times;</button>
 
-<!-- SEPARATE HOST LOGIN -->
-<dialog id="hostDialog" class="host-dialog">
-  <button type="button" id="closeHostLogin" class="close-dialog">
-    ✕
-  </button>
+      <span class="small-label">RESTRICTED ACCESS</span>
+      <h2>Host Login</h2>
+      <p>Authorized trainer access only.</p>
 
-  <h2>Host Login</h2>
-  <p>Authorised access only.</p>
+      <form id="hostLoginForm">
+        <label for="hostEmail">Host Email</label>
+        <input
+          type="email"
+          id="hostEmail"
+          placeholder="Enter host email"
+          required
+        >
 
-  <form id="hostLoginForm">
+        <label for="hostPassword">Password</label>
+        <input
+          type="password"
+          id="hostPassword"
+          placeholder="Enter password"
+          required
+        >
 
-    <label for="hostEmail">Host Email</label>
-    <input
-      id="hostEmail"
-      type="email"
-      placeholder="Enter your registered email"
-      required
-    >
+        <button type="submit" class="primary">
+          Login as Host
+        </button>
 
-    <label for="hostPassword">Host Password</label>
-    <input
-      id="hostPassword"
-      type="password"
-      placeholder="Enter your password"
-      required
-    >
+        <p id="hostMessage" class="message" aria-live="polite"></p>
+      </form>
 
-    <button class="primary" type="submit">
-      Sign In
-    </button>
+    </div>
+  </dialog>
 
-  </form>
-
-  <p id="hostMessage" role="status"></p>
-</dialog>
-
-<script type="module" src="app.js"></script>
-
+  <script type="module" src="app.js"></script>
 </body>
 </html>
