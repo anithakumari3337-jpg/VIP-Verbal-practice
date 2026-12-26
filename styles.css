@@ -1,5 +1,4 @@
 
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 /* GENERAL SETTINGS */
@@ -27,6 +26,11 @@ body {
 
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
+}
+
+/* RESPECT HTML HIDDEN ATTRIBUTE */
+[hidden] {
+  display: none !important;
 }
 
 /* HEADER */
@@ -70,7 +74,7 @@ h1, h2, h3 {
   letter-spacing: 1px;
 }
 
-/* HOST BUTTON */
+/* BUTTONS */
 .host-access {
   margin-left: auto;
   padding: 13px 25px;
@@ -90,7 +94,12 @@ h1, h2, h3 {
   transform: translateY(-3px);
 }
 
-/* MAIN LAYOUT */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MAIN HOMEPAGE LAYOUT */
 .main-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -98,14 +107,12 @@ h1, h2, h3 {
   align-items: stretch;
 }
 
-/* LEFT COLUMN */
 .left-column {
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-/* RIGHT COLUMN */
 .right-column {
   min-width: 0;
   display: flex;
@@ -147,6 +154,7 @@ h1, h2, h3 {
   margin: 8px 0;
 }
 
+/* FORMS */
 label {
   display: block;
   margin: 12px 0 6px;
@@ -191,12 +199,6 @@ input:focus {
 .primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px #354db444;
-}
-
-.primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
 }
 
 .message {
@@ -284,11 +286,11 @@ input:focus {
 /* MOTIVATIONAL SECTION */
 .inspiration {
   width: 100%;
-  min-height: 100%;
+  min-height: 0;
   background: linear-gradient(145deg, #101c38, #24365b 65%, #394b79);
   border: 1px solid rgba(233, 200, 117, 0.5);
   border-radius: 24px;
-  padding: 28px;
+  padding: 18px 24px;
   color: white;
   display: flex;
   flex-direction: column;
@@ -323,7 +325,7 @@ input:focus {
 .quote-card {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(233, 200, 117, 0.4);
-  padding: 15px 18px;
+  padding: 12px 16px;
   border-radius: 17px;
   margin: 12px 0;
   transition: 0.3s ease;
@@ -417,6 +419,98 @@ input:focus {
   font-weight: 600;
 }
 
+/* HOST DASHBOARD */
+.host-dashboard {
+  width: 100%;
+  margin: 10px auto 25px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e7c77b;
+  border-radius: 24px;
+  box-shadow: 0 20px 55px #0004;
+}
+
+.dashboard-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h2 {
+  color: #172b56;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.dashboard-heading p {
+  color: #68738c;
+  font-size: 14px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 25px;
+  background: #f8f9fd;
+  border: 1px solid #e0e5f1;
+  border-radius: 18px;
+  transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  border-color: #d9ad53;
+  box-shadow: 0 10px 25px #172b5615;
+}
+
+.dashboard-card h3 {
+  color: #203e76;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.dashboard-card > p {
+  color: #68738c;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 16px;
+}
+
+.dashboard-card input[type="file"] {
+  padding: 10px;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.dashboard-card input[type="number"] {
+  appearance: textfield;
+}
+
+.dashboard-card .primary {
+  margin-top: 18px;
+}
+
+#testList,
+#studentResults {
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #e0e5f1;
+  border-radius: 12px;
+  color: #68738c;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 65px;
+}
+
+#hostLogout {
+  display: block;
+  margin: 28px auto 0;
+}
+
 /* FOOTER */
 .footer {
   text-align: center;
@@ -430,7 +524,7 @@ input:focus {
   margin: 4px 0;
 }
 
-/* TABLET AND MOBILE */
+/* TABLET */
 @media (max-width: 900px) {
   .main-layout {
     grid-template-columns: 1fr;
@@ -440,8 +534,13 @@ input:focus {
   .inspiration {
     min-height: auto;
   }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
+/* MOBILE */
 @media (max-width: 600px) {
   body {
     padding: 12px;
@@ -491,7 +590,7 @@ input:focus {
   }
 
   .inspiration {
-    padding: 24px 17px;
+    padding: 18px 17px;
   }
 
   .inspiration-content > h2 {
@@ -499,22 +598,27 @@ input:focus {
   }
 
   .quote-card {
-    padding: 14px;
+    padding: 12px 14px;
   }
 
   .host-dialog {
     padding: 23px;
   }
-}
-.inspiration {
-    min-height: 0;
-    padding: 18px 24px;
+
+  .host-dashboard {
+    padding: 20px 15px;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 28px;
+  }
+
+  .dashboard-card {
+    padding: 19px 15px;
+  }
+
+  .dashboard-card h3 {
+    font-size: 20px;
+  }
 }
 
-.inspiration-content {
-    gap: 12px;
-}
-
-.quote-card {
-    padding: 12px 16px;
-}
