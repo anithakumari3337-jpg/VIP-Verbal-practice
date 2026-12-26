@@ -1,3 +1,4 @@
+
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -26,7 +27,7 @@ const loginForm = document.querySelector("#loginForm");
 const identity = document.querySelector("#identity");
 const studentName = document.querySelector("#studentName");
 const password = document.querySelector("#password");
-const message = document.querySelector("#message");
+const message = document.querySelector("#loginMessage");
 
 // HOST ELEMENTS
 const hostDialog = document.querySelector("#hostDialog");
@@ -36,6 +37,59 @@ const hostLoginForm = document.querySelector("#hostLoginForm");
 const hostEmail = document.querySelector("#hostEmail");
 const hostPassword = document.querySelector("#hostPassword");
 const hostMessage = document.querySelector("#hostMessage");
+
+// MOTIVATIONAL QUOTES
+const motivationalQuotes = [
+  "Success is the sum of small efforts repeated daily.",
+  "Every mistake is a lesson. Every lesson is progress.",
+  "Your confidence grows with every practice session.",
+  "Great communication begins with consistent practice.",
+  "Believe in yourself. Your improvement starts today.",
+  "Learning never stops. Every day is a new opportunity.",
+  "Practice today. Shine tomorrow.",
+  "Small improvements lead to remarkable achievements.",
+  "Your words have power. Learn to use them confidently.",
+  "Do not fear mistakes. They are stepping stones to success.",
+  "Every question you answer makes you a better learner.",
+  "Consistency is the key to excellence."
+];
+
+let lastQuoteIndex = -1;
+
+function changeMotivationalQuotes() {
+  const quoteCards = document.querySelectorAll(".quote-card");
+
+  if (quoteCards.length === 0) return;
+
+  let newIndex;
+
+  do {
+    newIndex = Math.floor(
+      Math.random() * motivationalQuotes.length
+    );
+  } while (
+    motivationalQuotes.length > 1 &&
+    newIndex === lastQuoteIndex
+  );
+
+  lastQuoteIndex = newIndex;
+
+  const secondIndex =
+    (newIndex + 1) % motivationalQuotes.length;
+
+  const selectedQuotes = [
+    motivationalQuotes[newIndex],
+    motivationalQuotes[secondIndex]
+  ];
+
+  quoteCards.forEach((card, index) => {
+    const paragraph = card.querySelector("p");
+
+    if (paragraph) {
+      paragraph.textContent = selectedQuotes[index];
+    }
+  });
+}
 
 // OPEN AND CLOSE HOST LOGIN
 openHostLogin.addEventListener("click", () => {
@@ -91,6 +145,9 @@ loginForm.addEventListener("submit", async (event) => {
     message.textContent =
       `Welcome, ${profileData.name || studentName.value.trim()}!`;
 
+    // CHANGE MOTIVATIONAL QUOTES AFTER SUCCESSFUL LOGIN
+    changeMotivationalQuotes();
+
     // Connect your student test page here.
 
   } catch (error) {
@@ -140,8 +197,6 @@ hostLoginForm.addEventListener("submit", async (event) => {
     hostMessage.textContent = "Host login successful.";
 
     // Connect your host dashboard here.
-    // Example after creating the dashboard:
-    // window.location.href = "host-dashboard.html";
 
   } catch (error) {
 
