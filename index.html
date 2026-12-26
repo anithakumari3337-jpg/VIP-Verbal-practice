@@ -21,7 +21,6 @@
         </div>
       </div>
 
-      <!-- HOST LOGIN AT TOP RIGHT -->
       <button type="button" id="openHostLogin" class="host-access">
         Host Login
       </button>
@@ -30,59 +29,52 @@
     <!-- MAIN CONTENT -->
     <main class="main-layout">
 
-      <!-- LEFT COLUMN -->
+      <!-- LEFT COLUMN: MOTIVATION AND LEADERBOARD -->
       <div class="left-column">
 
-        <!-- STUDENT LOGIN -->
-        <section class="panel student-panel">
-          <div class="panel-heading">
-            <span class="small-label">WELCOME STUDENTS</span>
-            <h2>Student Login</h2>
-            <p>Enter your details to begin your verbal assessment.</p>
-          </div>
+        <!-- MOTIVATIONAL SECTION -->
+        <section class="inspiration">
+          <div class="inspiration-content">
 
-          <form id="loginForm">
+            <span class="small-label">YOUR JOURNEY STARTS HERE</span>
 
-            <label for="identity">VH Number</label>
-            <input
-              type="text"
-              id="identity"
-              placeholder="Enter your VH Number"
-              required
-            >
+            <h2>Improve Your English. Build Your Confidence.</h2>
 
-            <div id="studentNameField">
-              <label for="studentName">Student Name</label>
-              <input
-                type="text"
-                id="studentName"
-                placeholder="Enter your name"
-                required
-              >
+            <p>
+              Every practice session takes you one step closer
+              to becoming a confident communicator.
+            </p>
+
+            <div class="quote-card">
+              <span class="quote-mark">“</span>
+              <p>
+                Practice makes progress. Every question is
+                an opportunity to learn something new.
+              </p>
             </div>
 
-            <label for="password">Test Passcode</label>
-            <input
-              type="password"
-              id="password"
-              placeholder="Enter the passcode given by your trainer"
-              required
-            >
+            <div class="quote-card">
+              <span class="quote-mark">“</span>
+              <p>
+                Believe in your ability. Keep learning,
+                keep improving and keep moving forward.
+              </p>
+            </div>
 
-            <button type="submit" class="primary">
-              Start Test
-            </button>
+            <div class="vip-promise">
+              <h3>The VIP Promise</h3>
+              <p>
+                Learn with purpose. Practise with confidence.
+                Communicate with clarity.
+              </p>
+            </div>
 
-            <p id="loginMessage" class="message" aria-live="polite"></p>
-          </form>
-
-          <p class="login-note">
-            Use the details provided by your verbal trainer.
-          </p>
+          </div>
         </section>
 
         <!-- STUDENT LEADERBOARD -->
         <section class="leaderboard">
+
           <div class="leaderboard-heading">
             <div>
               <span class="small-label">STUDENT ACHIEVEMENTS</span>
@@ -100,46 +92,60 @@
               Leaderboard results will appear here after scores are published.
             </p>
           </div>
+
         </section>
 
       </div>
 
-      <!-- RIGHT COLUMN -->
-      <section class="inspiration">
-        <div class="inspiration-content">
-          <span class="small-label">YOUR JOURNEY STARTS HERE</span>
+      <!-- RIGHT COLUMN: STUDENT LOGIN -->
+      <section class="panel student-panel">
 
-          <h2>Improve Your English. Build Your Confidence.</h2>
-
-          <p>
-            Every practice session takes you one step closer to becoming
-            a confident communicator.
-          </p>
-
-          <div class="quote-card">
-            <span class="quote-mark">“</span>
-            <p>
-              Practice makes progress. Every question is an opportunity
-              to learn something new.
-            </p>
-          </div>
-
-          <div class="quote-card">
-            <span class="quote-mark">“</span>
-            <p>
-              Believe in your ability. Keep learning, keep improving
-              and keep moving forward.
-            </p>
-          </div>
-
-          <div class="vip-promise">
-            <h3>The VIP Promise</h3>
-            <p>
-              Learn with purpose. Practise with confidence.
-              Communicate with clarity.
-            </p>
-          </div>
+        <div class="panel-heading">
+          <span class="small-label">WELCOME STUDENTS</span>
+          <h2>Student Login</h2>
+          <p>Enter your details to begin your verbal assessment.</p>
         </div>
+
+        <form id="loginForm">
+
+          <label for="identity">VH Number</label>
+          <input
+            type="text"
+            id="identity"
+            placeholder="Enter your VH Number"
+            required
+          >
+
+          <div id="studentNameField">
+            <label for="studentName">Student Name</label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <label for="password">Test Passcode</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter the passcode given by your trainer"
+            required
+          >
+
+          <button type="submit" class="primary">
+            Start Test
+          </button>
+
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+
+        </form>
+
+        <p class="login-note">
+          Use the details provided by your verbal trainer.
+        </p>
+
       </section>
 
     </main>
@@ -154,6 +160,7 @@
 
   <!-- HOST LOGIN POPUP -->
   <dialog id="hostDialog" class="host-dialog">
+
     <div class="host-dialog-content">
 
       <button
@@ -164,10 +171,13 @@
       >&times;</button>
 
       <span class="small-label">RESTRICTED ACCESS</span>
+
       <h2>Host Login</h2>
+
       <p>Authorized trainer access only.</p>
 
       <form id="hostLoginForm">
+
         <label for="hostEmail">Host Email</label>
         <input
           type="email"
@@ -189,11 +199,15 @@
         </button>
 
         <p id="hostMessage" class="message" aria-live="polite"></p>
+
       </form>
 
     </div>
+
   </dialog>
 
+  <!-- JAVASCRIPT -->
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
