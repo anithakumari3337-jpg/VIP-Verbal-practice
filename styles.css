@@ -1,19 +1,25 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-/* GENERAL SETTINGS */
+/* =================================
+   VIP - GENERAL SETTINGS
+================================= */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    padding: 20px;
     font-family: 'DM Sans', sans-serif;
     background: linear-gradient(135deg, #101b3b, #263b70 55%, #6d4ca0);
     color: #17213a;
-    padding: 20px;
 }
 
 .page {
@@ -21,45 +27,58 @@ body {
     margin: auto;
 }
 
-/* HEADER */
-
-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    color: white;
-    margin-bottom: 20px;
-    position: relative;
-}
-
-.logo {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
-    background: #fff;
-    color: #283d79;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    font-weight: 900;
-    box-shadow: 0 12px 35px #0003;
-}
-
 h1, h2, h3 {
     font-family: 'Playfair Display', serif;
 }
 
-h1 {
+/* =================================
+   HEADER AND BRAND
+================================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff, #f4d58b);
+    color: #20366b;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 12px 35px #0004;
+}
+
+.brand-text h1 {
     margin: 0;
-    font-size: clamp(24px, 4vw, 36px);
+    font-size: clamp(23px, 3vw, 36px);
 }
 
-header p {
-    margin: 5px 0 0;
+.brand-text p {
+    margin: 6px 0 0;
     color: #dce5ff;
+    font-size: 13px;
+    letter-spacing: 1px;
 }
 
-/* HOST LOGIN - TOP RIGHT */
+/* =================================
+   HOST LOGIN BUTTON
+================================= */
 
 .host-access {
     margin-left: auto;
@@ -73,14 +92,17 @@ header p {
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 5px 15px #0003;
-    transition: transform 0.3s ease;
+    transition: 0.3s ease;
 }
 
 .host-access:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px #0004;
 }
 
-/* MAIN SIDE BY SIDE LAYOUT */
+/* =================================
+   MAIN TWO-COLUMN LAYOUT
+================================= */
 
 .main-layout {
     display: grid;
@@ -89,32 +111,47 @@ header p {
     align-items: stretch;
 }
 
-/* LEFT COLUMN */
-
 .left-column {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
     min-width: 0;
 }
 
-/* STUDENT LOGIN PANEL */
+/* =================================
+   STUDENT LOGIN PANEL
+================================= */
 
-.panel {
-    background: #fff;
+.student-panel {
+    background: #ffffff;
     border-radius: 24px;
     padding: clamp(22px, 3vw, 38px);
     box-shadow: 0 25px 70px #0004;
     width: 100%;
 }
 
-.panel h2 {
-    margin: 0 0 8px;
-    font-size: 27px;
+.panel-heading {
+    margin-bottom: 22px;
 }
 
-.panel > p {
+.small-label {
+    display: inline-block;
+    color: #b58a36;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.panel-heading h2 {
+    margin: 10px 0;
+    color: #172b56;
+    font-size: 29px;
+}
+
+.panel-heading p {
     color: #68738c;
+    line-height: 1.6;
+    font-size: 14px;
 }
 
 label {
@@ -122,21 +159,26 @@ label {
     margin: 16px 0 7px;
     font-weight: 700;
     font-size: 14px;
+    color: #263653;
 }
 
 input {
+    display: block;
     width: 100%;
     padding: 14px;
     border: 1px solid #d6ddec;
     border-radius: 12px;
-    font-size: 16px;
+    font-size: 15px;
     outline: none;
     font-family: 'DM Sans', sans-serif;
+    background: #fbfcff;
+    transition: 0.2s ease;
 }
 
 input:focus {
     border-color: #596ed0;
     box-shadow: 0 0 0 3px #596ed022;
+    background: white;
 }
 
 .primary {
@@ -151,29 +193,36 @@ input:focus {
     font-size: 16px;
     font-family: 'DM Sans', sans-serif;
     cursor: pointer;
+    transition: 0.3s ease;
 }
 
 .primary:hover {
-    opacity: 0.92;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #354db444;
 }
 
 .primary:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
-#message {
+.message {
     min-height: 22px;
+    font-size: 13px;
     font-weight: 600;
 }
 
-.small {
-    font-size: 12px;
-    line-height: 1.5;
+.login-note {
+    margin-top: 16px;
     color: #7a8498;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-/* STUDENT LEADERBOARD */
+/* =================================
+   STUDENT LEADERBOARD
+================================= */
 
 .leaderboard {
     background: #ffffff;
@@ -187,33 +236,46 @@ input:focus {
 .leaderboard-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.leaderboard-heading > span {
-    font-size: 32px;
+    justify-content: space-between;
+    margin-bottom: 12px;
 }
 
 .leaderboard-heading h2 {
-    margin: 0;
+    margin: 8px 0;
     color: #14264b;
-    font-size: 24px;
+    font-size: 25px;
 }
 
-.leaderboard-heading p {
-    margin: 5px 0 0;
+.leaderboard-icon {
+    font-size: 35px;
+}
+
+.leaderboard-description {
     color: #68738c;
     font-size: 13px;
+    line-height: 1.6;
 }
 
-.leaderboard-table {
+.leaderboard-list {
     width: 100%;
+    margin-top: 15px;
 }
+
+.empty-leaderboard {
+    text-align: center;
+    color: #68738c;
+    background: #f8f9fc;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 18px;
+}
+
+/* Future leaderboard rows */
 
 .leaderboard-row {
     display: grid;
-    grid-template-columns: 65px 1fr 70px;
+    grid-template-columns: 55px 1fr 65px;
     gap: 10px;
     padding: 13px 10px;
     border-bottom: 1px solid #e8ebf2;
@@ -228,152 +290,145 @@ input:focus {
     font-weight: 800;
 }
 
-.leaderboard-empty {
-    text-align: center;
-    color: #68738c;
-    background: #f8f9fc;
-    border-radius: 10px;
-    font-size: 13px;
-    padding: 18px;
-}
-
-/* VIP INSPIRATIONAL SECTION */
+/* =================================
+   INSPIRATIONAL SECTION
+================================= */
 
 .inspiration {
-    margin: 0;
-    padding: 30px 22px;
-    width: 100%;
-    max-width: none;
-    text-align: center;
-    background: linear-gradient(135deg, #101c38, #24365b);
-    border-radius: 22px;
-    color: #ffffff;
+    background: linear-gradient(145deg, #101c38, #24365b 65%, #394b79);
+    border: 1px solid rgba(233, 200, 117, 0.5);
+    border-radius: 24px;
+    padding: 35px 28px;
+    color: white;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    text-align: center;
+    box-shadow: 0 25px 70px #0004;
+    min-width: 0;
 }
 
-.inspiration-heading {
-    margin-bottom: 15px;
+.inspiration-content {
+    width: 100%;
 }
 
-.gold-label {
+.inspiration-content > .small-label {
     color: #e9c875;
-    font-size: 12px;
-    letter-spacing: 3px;
-    font-weight: bold;
 }
 
-.inspiration-heading h2 {
-    font-size: 32px;
-    margin: 12px 0;
+.inspiration-content > h2 {
     color: #f4d58b;
+    font-size: clamp(26px, 3vw, 37px);
+    line-height: 1.3;
+    margin: 18px 0;
 }
 
-.inspiration-heading p {
+.inspiration-content > p {
     color: #d8e0ef;
     font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
-/* MOTIVATIONAL CARDS */
-
-.quote-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin: 15px 0;
-}
+/* =================================
+   MOTIVATIONAL QUOTE CARDS
+================================= */
 
 .quote-card {
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(233,200,117,0.4);
-    padding: 15px 12px;
-    border-radius: 16px;
-    transition: transform 0.3s ease;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(233, 200, 117, 0.4);
+    padding: 20px;
+    border-radius: 17px;
+    margin: 15px 0;
+    transition: 0.3s ease;
 }
 
 .quote-card:hover {
     transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: #e9c875;
 }
 
-.quote-icon {
+.quote-mark {
+    display: block;
     color: #f4d58b;
-    font-size: 24px;
-}
-
-.quote-card h3 {
-    color: #f4d58b;
-    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1;
 }
 
 .quote-card p {
     color: #ffffff;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 8px 0;
 }
 
-.quote-card small {
-    display: block;
-    color: #cbd5e5;
-    line-height: 1.5;
-    margin-top: 8px;
+/* =================================
+   VIP PROMISE
+================================= */
+
+.vip-promise {
+    margin-top: 25px;
+    padding: 23px 12px;
+    border-top: 1px solid rgba(233, 200, 117, 0.5);
 }
 
-/* VIP PROMISE */
-
-.vip-message {
-    margin-top: 15px;
-    padding: 18px 10px;
-    border-top: 1px solid rgba(233,200,117,0.5);
-}
-
-.vip-message h2 {
+.vip-promise h3 {
     color: #f4d58b;
-    letter-spacing: 3px;
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
 }
 
-.vip-message p {
-    font-size: 17px;
-    font-weight: bold;
+.vip-promise p {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
 }
 
-.vip-message span {
-    color: #e9c875;
-    font-size: 13px;
-}
-
-/* HOST LOGIN POPUP */
+/* =================================
+   HOST LOGIN POPUP
+================================= */
 
 .host-dialog {
     width: min(420px, calc(100% - 30px));
     border: none;
-    border-radius: 20px;
+    border-radius: 22px;
     padding: 30px;
     box-shadow: 0 20px 70px #0005;
 }
 
 .host-dialog::backdrop {
-    background: rgba(10, 20, 45, 0.7);
-    backdrop-filter: blur(4px);
+    background: rgba(10, 20, 45, 0.75);
+    backdrop-filter: blur(5px);
 }
 
-.host-dialog h2 {
+.host-dialog-content h2 {
     color: #203e76;
-    margin-top: 5px;
+    margin-top: 12px;
 }
 
-.host-dialog > p {
+.host-dialog-content > p {
     color: #68738c;
+    font-size: 14px;
 }
 
 .close-dialog {
     float: right;
     border: none;
     background: #eef1fa;
+    color: #203e76;
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
     cursor: pointer;
+}
+
+.close-dialog:hover {
+    background: #dce4f5;
 }
 
 .host-dialog #hostMessage {
@@ -382,35 +437,40 @@ input:focus {
     font-weight: 600;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
-footer {
+.footer {
     text-align: center;
     color: #dce5ff;
     font-size: 13px;
+    line-height: 1.7;
     padding: 25px 10px;
 }
 
-/* TABLET AND MOBILE RESPONSIVE DESIGN */
+.footer p {
+    margin: 4px 0;
+}
 
-@media (max-width: 800px) {
+/* =================================
+   TABLET RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
 
     .main-layout {
         grid-template-columns: 1fr;
     }
 
-    header {
-        flex-wrap: wrap;
-    }
-
-    .host-access {
-        margin-left: auto;
-    }
-
     .inspiration {
-        padding: 25px 15px;
+        min-height: auto;
     }
 }
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 600px) {
 
@@ -418,17 +478,63 @@ footer {
         padding: 12px;
     }
 
+    .header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        font-size: 21px;
+    }
+
+    .brand-text h1 {
+        font-size: 21px;
+    }
+
+    .brand-text p {
+        font-size: 10px;
+        letter-spacing: 0.4px;
+    }
+
     .host-access {
-        padding: 10px 16px;
+        margin-left: auto;
+        padding: 11px 17px;
         font-size: 13px;
     }
 
-    .leaderboard {
-        padding: 16px;
+    .student-panel {
+        padding: 22px 17px;
     }
 
-    .leaderboard-row {
-        grid-template-columns: 45px 1fr 55px;
-        font-size: 12px;
+    .panel-heading h2 {
+        font-size: 25px;
+    }
+
+    .leaderboard {
+        padding: 18px;
+    }
+
+    .inspiration {
+        padding: 27px 17px;
+    }
+
+    .inspiration-content > h2 {
+        font-size: 27px;
+    }
+
+    .quote-card {
+        padding: 17px;
+    }
+
+    .host-dialog {
+        padding: 23px;
     }
 }
+
