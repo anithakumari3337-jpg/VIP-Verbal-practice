@@ -4,21 +4,31 @@ import { initializeApp } from
 
 import {
   getAuth,
-  signInWithEmailAndPassword,
   signInWithPopup,
-  linkWithPopup,
-  GoogleAuthProvider,
+  signInWithCustomToken,
   signOut,
-  unlink
+  GoogleAuthProvider
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
   getFirestore,
   doc,
-  getDoc
+  getDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
+  getFunctions,
+  httpsCallable
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js";
 
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -29,6 +39,7 @@ import { firebaseConfig } from "./firebase-config.js";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const functions = getFunctions(app);
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -36,11 +47,10 @@ googleProvider.setCustomParameters({
   login_hint: "anithakumari3337@gmail.com"
 });
 
-console.log("VIP Firebase Project:", app.options.projectId);
-
-// =====================================
-// AUTHORISED HOST EMAIL
-// =====================================
+const verifyStudentLogin = httpsCallable(
+  functions,
+  "verifyStudentLogin"
+);
 
 const AUTHORISED_HOST_EMAIL =
   "anithakumari3337@gmail.com";
@@ -49,88 +59,46 @@ const AUTHORISED_HOST_EMAIL =
 // PAGE ELEMENTS
 // =====================================
 
-const homePage = document.querySelector("#homePage");
-const hostDashboard = document.querySelector("#hostDashboard");
+const $ = id => document.getElementById(id);
 
-// STUDENT ELEMENTS
-const loginForm = document.querySelector("#loginForm");
-const identity = document.querySelector("#identity");
-const studentName = document.querySelector("#studentName");
-const password = document.querySelector("#password");
-const message = document.querySelector("#loginMessage");
+const homePage = $("homePage");
+const hostDashboard = $("hostDashboard");
 
-// HOST ELEMENTS
-const hostDialog = document.querySelector("#hostDialog");
-const openHostLogin = document.querySelector("#openHostLogin");
-const closeHostLogin = document.querySelector("#closeHostLogin");
-const googleHostLogin = document.querySelector("#googleHostLogin");
+const loginForm = $("loginForm");
+const identity = $("identity");
+const studentName = $("studentName");
+const password = $("password");
+const loginMessage = $("loginMessage");
 
-const hostLinkForm = document.querySelector("#hostLinkForm");
-const hostLinkEmail = document.querySelector("#hostLinkEmail");
-const hostLinkPassword = document.querySelector("#hostLinkPassword");
+const hostDialog = $("hostDialog");
+const openHostLogin = $("openHostLogin");
+const closeHostLogin = $("closeHostLogin");
+const googleHostLogin = $("googleHostLogin");
+const hostMessage = $("hostMessage");
+const hostLogout = $("hostLogout");
 
-const hostMessage = document.querySelector("#hostMessage");
-const hostLinkMessage = document.querySelector("#hostLinkMessage");
+const createTestForm = $("createTestForm");
+const createTestMessage = $("createTestMessage");
+const uploadQuestions = $("uploadQuestions");
+const questionFile = $("questionFile");
+const uploadMessage = $("uploadMessage");
 
-const hostLogout = document.querySelector("#hostLogout");
+let currentUser = null;
+let currentTest = null;
 
 // =====================================
-// MOTIVATIONAL QUOTES
+// MESSAGES
 // =====================================
 
-const motivationalQuotes = [
-  "Success is the sum of small efforts repeated daily.",
-  "Every mistake is a lesson. Every lesson is progress.",
-  "Your confidence grows with every practice session.",
-  "Great communication begins with consistent practice.",
-  "Believe in yourself. Your improvement starts today.",
-  "Learning never stops. Every day is a new opportunity.",
-  "Practice today. Shine tomorrow.",
-  "Small improvements lead to remarkable achievements.",
-  "Your words have power. Learn to use them confidently.",
-  "Do not fear mistakes. They are stepping stones to success.",
-  "Every question you answer makes you a better learner.",
-  "Consistency is the key to excellence."
-];
+function showMessage(element, text, success = false) {
+  if (!element) return;
 
-let lastQuoteIndex = -1;
-
-function changeMotivationalQuotes() {
-  const quoteCards = document.querySelectorAll(".quote-card");
-
-  if (!quoteCards.length) return;
-
-  let newIndex;
-
-  do {
-    newIndex = Math.floor(
-      Math.random() * motivationalQuotes.length
-    );
-  } while (
-    motivationalQuotes.length > 1 &&
-    newIndex === lastQuoteIndex
-  );
-
-  lastQuoteIndex = newIndex;
-
-  const selectedQuotes = [
-    motivationalQuotes[newIndex],
-    motivationalQuotes[
-      (newIndex + 1) % motivationalQuotes.length
-    ]
-  ];
-
-  quoteCards.forEach((card, index) => {
-    const paragraph = card.querySelector("p");
-
-    if (paragraph) {
-      paragraph.textContent = selectedQuotes[index];
-    }
-  });
+  element.textContent = text;
+  element.style.color = success ? "#168044" : "#c0392b";
 }
 
 // =====================================
-// OPEN AND CLOSE HOST LOGIN
+// HOST LOGIN WINDOW
 // =====================================
 
 openHostLogin.addEventListener("click", () => {
@@ -141,7 +109,7 @@ closeHostLogin.addEventListener("click", () => {
   hostDialog.close();
 });
 
-hostDialog.addEventListener("click", (event) => {
+hostDialog.addEventListener("click", event => {
   if (event.target === hostDialog) {
     hostDialog.close();
   }
@@ -151,123 +119,71 @@ hostDialog.addEventListener("click", (event) => {
 // STUDENT LOGIN
 // =====================================
 
-loginForm.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async event => {
   event.preventDefault();
 
-  const button = loginForm.querySelector(".primary");
+  const button = loginForm.querySelector(
+    'button[type="submit"]'
+  );
 
   button.disabled = true;
-  message.textContent = "Signing in...";
+  showMessage(loginMessage, "Verifying student details...");
 
   try {
-    const vhNumber = identity.value.trim();
+    const vhNumber = identity.value.trim().toUpperCase();
+    const name = studentName.value.trim();
+    const passcode = password.value.trim();
 
-    const email =
-      `${vhNumber.toLowerCase()}@vip.local`;
-
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password.value
-    );
-
-    const profile = await getDoc(
-      doc(db, "students", credential.user.uid)
-    );
-
-    if (!profile.exists()) {
-      await signOut(auth);
-
-      throw new Error(
-        "Student profile not found. Please contact the host."
-      );
+    if (!vhNumber || !name || !passcode) {
+      throw new Error("Please enter all login details.");
     }
 
-    const profileData = profile.data();
+    // Server verifies VH number, name and test passcode.
+    const result = await verifyStudentLogin({
+      vhNumber,
+      studentName: name,
+      passcode
+    });
 
-    message.textContent =
-      `Welcome, ${profileData.name || studentName.value.trim()}!`;
+    const data = result.data;
 
-    changeMotivationalQuotes();
+    if (!data || !data.customToken) {
+      throw new Error("Student login verification failed.");
+    }
+
+    // Sign in using the secure token issued by the server.
+    const credential = await signInWithCustomToken(
+      auth,
+      data.customToken
+    );
+
+    currentUser = credential.user;
+    currentTest = data.testId || null;
+
+    showMessage(
+      loginMessage,
+      `Welcome, ${data.studentName || name}!`,
+      true
+    );
+
+    // Open the student test when a test interface is available.
+    if (typeof window.openStudentTest === "function") {
+      await window.openStudentTest(data);
+    } else {
+      showMessage(
+        loginMessage,
+        "Login successful. Student test interface needs to be connected.",
+        true
+      );
+    }
 
   } catch (error) {
     console.error("Student login error:", error);
 
-    message.textContent =
-      error.message || "Unable to sign in.";
-
-  } finally {
-    button.disabled = false;
-  }
-});
-
-// =====================================
-// FIRST-TIME GOOGLE ACCOUNT CONNECTION
-// =====================================
-
-hostLinkForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const button = hostLinkForm.querySelector(
-    "button[type='submit']"
-  );
-
-  button.disabled = true;
-
-  hostLinkMessage.textContent =
-    "Connecting your Google account...";
-
-  try {
-    const email = hostLinkEmail.value
-      .trim()
-      .toLowerCase();
-
-    if (email !== AUTHORISED_HOST_EMAIL) {
-      throw new Error(
-        "Only the authorised Host email can be linked."
-      );
-    }
-
-    // Sign in to the existing Host Firebase account.
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      hostLinkPassword.value
+    showMessage(
+      loginMessage,
+      error.message || "Unable to log in. Please contact your trainer."
     );
-
-    // Link Google to the same Firebase account.
-    const result = await linkWithPopup(
-      credential.user,
-      googleProvider
-    );
-
-    const linkedEmail = result.user.providerData.find(
-      provider => provider.providerId === "google.com"
-    )?.email?.toLowerCase();
-
-    if (linkedEmail !== email) {
-      await unlink(result.user, "google.com");
-      await signOut(auth);
-
-      throw new Error(
-        "Please select the authorised Google account: " + email
-      );
-    }
-
-    await signOut(auth);
-
-    hostLinkPassword.value = "";
-
-    hostLinkMessage.textContent =
-      "Google account connected successfully! You can now use Continue with Google.";
-
-    console.log("Google account linked successfully.");
-
-  } catch (error) {
-    console.error("Google linking error:", error);
-
-    hostLinkMessage.textContent =
-      error.message || "Unable to connect Google account.";
 
   } finally {
     button.disabled = false;
@@ -281,8 +197,7 @@ hostLinkForm.addEventListener("submit", async (event) => {
 googleHostLogin.addEventListener("click", async () => {
   googleHostLogin.disabled = true;
 
-  hostMessage.textContent =
-    "Verifying Google account...";
+  showMessage(hostMessage, "Checking host account...");
 
   try {
     const result = await signInWithPopup(
@@ -290,51 +205,360 @@ googleHostLogin.addEventListener("click", async () => {
       googleProvider
     );
 
-    const email = result.user.email?.toLowerCase();
+    const user = result.user;
 
-    if (email !== AUTHORISED_HOST_EMAIL) {
+    if (user.email?.toLowerCase() !== AUTHORISED_HOST_EMAIL) {
       await signOut(auth);
-
-      throw new Error(
-        "Access denied. Please use the authorised Host Google account."
-      );
+      throw new Error("Access denied. Use your authorised Google account.");
     }
 
-    // Verify Host permission.
-    const token = await result.user.getIdTokenResult(true);
+    const teacherDoc = await getDoc(
+      doc(db, "teachers", user.uid)
+    );
 
-    if (token.claims.host !== true) {
+    if (
+      !teacherDoc.exists() ||
+      teacherDoc.data().active !== true
+    ) {
       await signOut(auth);
-
-      throw new Error(
-        "Host permission not found. Please contact the administrator."
-      );
+      throw new Error("Teacher permission not found.");
     }
+
+    currentUser = user;
 
     hostDialog.close();
-
     homePage.hidden = true;
     hostDashboard.hidden = false;
 
-    hostMessage.textContent = "";
+    showMessage(hostMessage, "");
+    await loadTests();
+    await loadResults();
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-    console.log("Google Host Login successful.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
   } catch (error) {
-    console.error("Google Host Login error:", error);
+    console.error("Host login error:", error);
 
-    hostMessage.textContent =
-      error.message || "Google login failed.";
+    showMessage(
+      hostMessage,
+      error.message || "Host login failed."
+    );
 
   } finally {
     googleHostLogin.disabled = false;
   }
 });
+
+// =====================================
+// CHECK HOST PERMISSION
+// =====================================
+
+async function requireTeacher() {
+  const user = auth.currentUser;
+
+  if (!user || user.email?.toLowerCase() !== AUTHORISED_HOST_EMAIL) {
+    throw new Error("Please log in as the authorised teacher.");
+  }
+
+  const teacherDoc = await getDoc(
+    doc(db, "teachers", user.uid)
+  );
+
+  if (
+    !teacherDoc.exists() ||
+    teacherDoc.data().active !== true
+  ) {
+    throw new Error("Teacher permission is not active.");
+  }
+
+  return user;
+}
+
+// =====================================
+// CREATE TEST
+// =====================================
+
+createTestForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = createTestForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  button.disabled = true;
+
+  showMessage(createTestMessage, "Creating test...");
+
+  try {
+    const user = await requireTeacher();
+
+    const title = $("testTitle").value.trim();
+    const passcode = $("testPasscode").value.trim();
+    const duration = Number($("testDuration").value);
+
+    if (!title || !passcode || duration < 1) {
+      throw new Error("Enter valid test details.");
+    }
+
+    const testRef = await addDoc(
+      collection(db, "tests"),
+      {
+        title,
+        passcode,
+        duration,
+        published: false,
+        createdBy: user.uid,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    createTestForm.reset();
+
+    showMessage(
+      createTestMessage,
+      `Test created successfully. ID: ${testRef.id}`,
+      true
+    );
+
+    await loadTests();
+
+  } catch (error) {
+    console.error("Create test error:", error);
+    showMessage(createTestMessage, error.message);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// =====================================
+// LOAD TESTS
+// =====================================
+
+async function loadTests() {
+  const list = $("testList");
+  if (!list) return;
+
+  try {
+    await requireTeacher();
+
+    const snapshot = await getDocs(
+      collection(db, "tests")
+    );
+
+    list.replaceChildren();
+
+    if (snapshot.empty) {
+      list.textContent = "No tests available yet.";
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const test = item.data();
+
+      const row = document.createElement("div");
+      row.style.padding = "10px";
+      row.style.borderBottom = "1px solid #ddd";
+
+      const heading = document.createElement("strong");
+      heading.textContent = test.title || "Untitled test";
+
+      const status = document.createElement("p");
+      status.textContent = test.published
+        ? "Published"
+        : "Draft";
+
+      const id = document.createElement("small");
+      id.textContent = `Test ID: ${item.id}`;
+
+      row.append(heading, status, id);
+      list.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error("Load tests error:", error);
+    list.textContent = error.message;
+  }
+}
+
+// =====================================
+// BULK CSV QUESTION UPLOAD
+// Expected columns: testId, question, ans1, ans2,
+// ans3, explanation, difficulty, topic_name
+// =====================================
+
+uploadQuestions.addEventListener("click", async () => {
+  uploadQuestions.disabled = true;
+
+  try {
+    await requireTeacher();
+
+    const file = questionFile.files[0];
+
+    if (!file) {
+      throw new Error("Please select a CSV file.");
+    }
+
+    const text = await file.text();
+    const rows = parseCSV(text);
+
+    if (rows.length < 2) {
+      throw new Error("The CSV file has no questions.");
+    }
+
+    const headers = rows[0].map(h => h.trim());
+
+    const required = [
+      "testId",
+      "question",
+      "ans1"
+    ];
+
+    for (const field of required) {
+      if (!headers.includes(field)) {
+        throw new Error(`Missing CSV column: ${field}`);
+      }
+    }
+
+    const records = rows.slice(1)
+      .filter(row => row.some(value => value.trim()));
+
+    for (const row of records) {
+      const item = Object.fromEntries(
+        headers.map((header, index) => [
+          header,
+          row[index] || ""
+        ])
+      );
+
+      if (!item.testId || !item.question || !item.ans1) {
+        throw new Error("A question is missing required data.");
+      }
+
+      const testRef = doc(db, "tests", item.testId);
+      const testSnap = await getDoc(testRef);
+
+      if (!testSnap.exists()) {
+        throw new Error(`Test not found: ${item.testId}`);
+      }
+
+      if (testSnap.data().published === true) {
+        throw new Error("Cannot upload questions to a published test.");
+      }
+
+      await addDoc(collection(db, "questionBank"), {
+        ...item,
+        testId: item.testId,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    showMessage(
+      uploadMessage,
+      `${records.length} questions uploaded successfully.`,
+      true
+    );
+
+    questionFile.value = "";
+
+  } catch (error) {
+    console.error("CSV upload error:", error);
+    showMessage(uploadMessage, error.message);
+
+  } finally {
+    uploadQuestions.disabled = false;
+  }
+});
+
+// =====================================
+// CSV PARSER
+// =====================================
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const next = text[i + 1];
+
+    if (char === '"' && quoted && next === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === "," && !quoted) {
+      row.push(cell);
+      cell = "";
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && next === "\n") i++;
+
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  row.push(cell);
+  rows.push(row);
+
+  return rows;
+}
+
+// =====================================
+// STUDENT RESULTS
+// =====================================
+
+async function loadResults() {
+  const container = $("studentResults");
+  if (!container) return;
+
+  try {
+    await requireTeacher();
+
+    const snapshot = await getDocs(
+      collection(db, "responses")
+    );
+
+    container.replaceChildren();
+
+    if (snapshot.empty) {
+      container.textContent = "No student responses available yet.";
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const response = item.data();
+
+      const row = document.createElement("div");
+      row.style.padding = "10px";
+      row.style.borderBottom = "1px solid #ddd";
+
+      const name = document.createElement("strong");
+      name.textContent = response.studentName ||
+        response.studentId || "Student";
+
+      const test = document.createElement("p");
+      test.textContent = `Test: ${response.testId || "Unknown"}`;
+
+      const score = document.createElement("p");
+      score.textContent =
+        `Score: ${response.score ?? "Not evaluated"}`;
+
+      row.append(name, test, score);
+      container.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error("Results error:", error);
+    container.textContent = error.message;
+  }
+}
 
 // =====================================
 // HOST LOGOUT
@@ -346,21 +570,16 @@ hostLogout.addEventListener("click", async () => {
   try {
     await signOut(auth);
 
+    currentUser = null;
+    currentTest = null;
+
     hostDashboard.hidden = true;
     homePage.hidden = false;
 
-    hostMessage.textContent = "";
-
-    hostLoginFormReset();
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
   } catch (error) {
     console.error("Logout error:", error);
-
     alert("Logout failed. Please try again.");
 
   } finally {
@@ -369,9 +588,10 @@ hostLogout.addEventListener("click", async () => {
 });
 
 // =====================================
-// RESET FIRST-TIME HOST SETUP FORM
+// INITIAL PAGE SETUP
 // =====================================
 
-function hostLoginFormReset() {
-  hostLinkForm.reset();
-}
+console.log(
+  "VIP Verbal Assessment initialized:",
+  app.options.projectId
+);
