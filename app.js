@@ -39,6 +39,13 @@ googleProvider.setCustomParameters({
 console.log("VIP Firebase Project:", app.options.projectId);
 
 // =====================================
+// AUTHORISED HOST EMAIL
+// =====================================
+
+const AUTHORISED_HOST_EMAIL =
+  "anithakumari3337@gmail.com";
+
+// =====================================
 // PAGE ELEMENTS
 // =====================================
 
@@ -215,20 +222,20 @@ hostLinkForm.addEventListener("submit", async (event) => {
       .trim()
       .toLowerCase();
 
-    if (email !== "anithakumari337@gmail.com") {
+    if (email !== AUTHORISED_HOST_EMAIL) {
       throw new Error(
         "Only the authorised Host email can be linked."
       );
     }
 
-    // Sign in to the EXISTING Host Firebase account.
+    // Sign in to the existing Host Firebase account.
     const credential = await signInWithEmailAndPassword(
       auth,
       email,
       hostLinkPassword.value
     );
 
-    // Link Google to that same Firebase account.
+    // Link Google to the same Firebase account.
     const result = await linkWithPopup(
       credential.user,
       googleProvider
@@ -254,7 +261,7 @@ hostLinkForm.addEventListener("submit", async (event) => {
     hostLinkMessage.textContent =
       "Google account connected successfully! You can now use Continue with Google.";
 
-    console.log("Google account linked to existing Host UID.");
+    console.log("Google account linked successfully.");
 
   } catch (error) {
     console.error("Google linking error:", error);
@@ -285,7 +292,7 @@ googleHostLogin.addEventListener("click", async () => {
 
     const email = result.user.email?.toLowerCase();
 
-    if (email !== "anithakumari337@gmail.com") {
+    if (email !== AUTHORISED_HOST_EMAIL) {
       await signOut(auth);
 
       throw new Error(
@@ -293,7 +300,7 @@ googleHostLogin.addEventListener("click", async () => {
       );
     }
 
-    // Verify the existing Host permission.
+    // Verify Host permission.
     const token = await result.user.getIdTokenResult(true);
 
     if (token.claims.host !== true) {
